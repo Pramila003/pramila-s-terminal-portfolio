@@ -5,12 +5,12 @@ import { profile } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
 
 const items = [
-  { id: "home", label: "~/home" },
-  { id: "about", label: "./about" },
-  { id: "skills", label: "./skills" },
-  { id: "experience", label: "./experience" },
-  { id: "projects", label: "./projects" },
-  { id: "contact", label: "./contact" },
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "contact", label: "Contact" },
 ];
 
 // Router page activity is shared by every home-page anchor; section activity is not.
@@ -53,7 +53,7 @@ export function Navbar() {
     };
   }, [pathname]);
   const isActive = (id: string) => pathname === "/" && activeSection === id;
-  const linkClass = (id: string) => `cursor-pointer rounded font-mono text-sm transition-colors hover:text-primary ${isActive(id) ? "text-primary" : "text-navigation-foreground"}`;
+  const linkClass = (id: string) => `cursor-pointer rounded text-sm font-medium transition-colors hover:text-primary ${isActive(id) ? "text-primary" : "text-navigation-foreground"}`;
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
     const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
@@ -78,8 +78,8 @@ export function Navbar() {
   return (
     <header ref={headerRef} className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
       <nav className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 py-3 sm:px-6 lg:flex lg:justify-between" aria-label="Main">
-        <Link to="/" hash="home" onClick={() => setOpen(false)} className="min-w-0 truncate rounded font-mono text-sm font-bold text-foreground">
-          <span className="text-primary">pramila</span>@portfolio:~$
+        <Link to="/" hash="home" onClick={() => setOpen(false)} className="min-w-0 truncate border-l-2 border-primary pl-3 text-lg font-bold text-foreground sm:text-xl">
+          Pramila <span className="text-primary">Yamgar</span>
         </Link>
         <ul className="hidden items-center gap-1 lg:flex">
           {items.map((i) => (
@@ -112,6 +112,6 @@ export function Navbar() {
 function ResumeLink() {
   const cls = "inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono text-sm transition-colors";
   if (!profile.resume)
-    return <span title="Resume link coming soon" aria-disabled="true" className={`${cls} cursor-not-allowed border-dashed border-border text-muted-foreground`}><FileText className="h-4 w-4" />resume.pdf</span>;
-  return <a href={profile.resume} target="_blank" rel="noreferrer" className={`${cls} border-primary text-primary hover:bg-primary hover:text-primary-foreground`}><FileText className="h-4 w-4" />resume.pdf</a>;
+    return <span title="Resume link coming soon" aria-disabled="true" className={`${cls} cursor-not-allowed border-dashed border-border text-muted-foreground`}><FileText className="h-4 w-4" />Resume</span>;
+  return <Button asChild variant="outline" className="font-mono font-normal border-primary text-primary hover:bg-primary hover:text-primary-foreground"><a href={profile.resume} target="_blank" rel="noreferrer"><FileText className="h-4 w-4" />Resume</a></Button>;
 }

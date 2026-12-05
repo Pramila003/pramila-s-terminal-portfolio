@@ -8,3 +8,7 @@
 - [x] Serve the exact uploaded PDF and verify all three resume actions.
 - [x] Improve navigation readability and active-section highlighting across screen sizes and case-study return links.
 - [x] Run regression tests and check the updated portfolio in the browser.
+
+# Modern terminal-inspired presentation
+- [x] Refine navigation, hero, About/Education, skills layout, and experience without changing protected content.
+- [x] Verify mobile, tablet, desktop, navigation, animation, all skills, and resume actions.

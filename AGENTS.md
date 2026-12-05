@@ -34,3 +34,5 @@ use the editor.
 - Respect reduced motion with Framer Motion's preference hook and CSS overrides so entrance effects, typing, cursor blinking, and scrolling remain accessible.
 - Track the home page's active navigation section from scroll position, not just the URL hash, so manual scrolling and case-study returns highlight the visible section.
 - Keep the supplied resume in public at its configured case-sensitive path so native downloads and direct PDF navigation work without app routing.
+- Shared portfolio frames support an opt-in plain variant; keep the terminal default so untouched project, contact, and case-study views remain compatible.
+- SkillsGrid measures content for row spans and uses wider featured categories on desktop so all original skills remain visible without stretched cards.

@@ -1,23 +1,23 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Download, Mail, Briefcase, GraduationCap, FileText } from "lucide-react";
+import { ArrowRight, Download, Mail, Briefcase, GraduationCap, FileText, Code2, BrainCircuit, Server, Database, ScanText, PanelsTopLeft, Wrench, ChartNoAxesCombined } from "lucide-react";
 import { about, education, experience, profile, projects, skills, type Project } from "@/data/portfolio";
 import { LinkButton, Section, Tag, TerminalWindow } from "./Terminal";
 import { TypingRoles } from "./TypingRoles";
 import { GithubIcon, LinkedinIcon } from "./Icons";
+import { SkillsGrid } from "./SkillsGrid";
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
   return (
-    <section id="home" className="scroll-mt-20 py-12 sm:py-20">
+    <section id="home" className="scroll-mt-20 border-b border-border py-10 sm:py-12">
       <motion.div initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.5 }}>
-        <TerminalWindow title="pramila@portfolio: ~">
-          <div className="font-mono">
-            <p className="text-sm text-muted-foreground"><span className="text-primary">$</span> whoami</p>
-            <h1 className="mt-4 text-4xl font-bold leading-tight text-foreground sm:text-5xl lg:text-6xl">{profile.name}</h1>
-            <p className="mt-3 text-lg text-foreground sm:text-xl">{profile.headline}</p>
-            <p className="mt-2 min-h-14 text-base leading-7 sm:min-h-7 sm:text-lg"><span className="text-muted-foreground">&gt; </span><TypingRoles roles={profile.roles} /></p>
+        <div className="max-w-4xl">
+          <div>
+            <h1 className="text-4xl font-bold leading-tight text-foreground sm:text-5xl lg:text-6xl">{profile.name}</h1>
+            <p className="mt-4 text-xl font-medium text-foreground sm:text-2xl">{profile.headline}</p>
+            <p className="mt-3 min-h-14 font-mono text-base leading-7 sm:min-h-7 sm:text-lg"><TypingRoles roles={profile.roles} /></p>
           </div>
           <p className="mt-6 max-w-3xl leading-relaxed text-muted-foreground">{profile.description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -33,7 +33,7 @@ export function Hero() {
             <SocialIcon href={profile.github} label="GitHub"><GithubIcon /></SocialIcon>
             <SocialIcon href={profile.linkedin} label="LinkedIn"><LinkedinIcon /></SocialIcon>
           </div>
-        </TerminalWindow>
+        </div>
       </motion.div>
     </section>
   );
@@ -46,14 +46,14 @@ function SocialIcon({ href, label, children }: { href: string; label: string; ch
 
 export function About() {
   return (
-    <Section id="about" command="cat about.md" title="About Me">
-      <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-        <TerminalWindow title="about.md">
+    <Section id="about" title="About Me">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="min-w-0">
           <div className="space-y-4 leading-relaxed text-muted-foreground">{about.map((p) => <p key={p}>{p}</p>)}</div>
-        </TerminalWindow>
-        <TerminalWindow title="education.json">
-          <GraduationCap className="h-6 w-6 text-primary" aria-hidden />
-          <h3 className="mt-3 font-mono font-semibold text-foreground">{education.degree}</h3>
+        </div>
+        <TerminalWindow title="" variant="plain">
+          <div className="mb-4 flex items-center gap-3"><GraduationCap className="h-5 w-5 text-primary" aria-hidden /><h3 className="text-lg font-semibold text-foreground">Education</h3></div>
+          <p className="font-semibold leading-relaxed text-foreground">{education.degree}</p>
           <p className="mt-2 text-sm text-muted-foreground">{education.school}</p>
            <p className="mt-2 font-mono text-sm text-primary">Graduated: {education.graduation}</p>
         </TerminalWindow>
@@ -63,16 +63,20 @@ export function About() {
 }
 
 export function Skills() {
+  const categoryIcons = { languages: Code2, agentic_ai: BrainCircuit, backend: Server, databases: Database, ml_nlp: ScanText, frontend: PanelsTopLeft, developer_tools: Wrench, data_analytics: ChartNoAxesCombined };
   return (
-    <Section id="skills" command="ls ~/skills" title="Technical Skills">
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {skills.map((g) => (
-          <TerminalWindow key={g.file} title={`${g.file}.txt`} className={`min-w-0 ${g.file === "agentic_ai" ? "border-primary/50" : ""}`}>
-            <h3 className="break-words font-mono text-sm font-semibold leading-6 text-primary">{g.title}</h3>
+    <Section id="skills" title="Technical Skills">
+      <SkillsGrid>
+        {skills.map((g) => {
+          const Icon = categoryIcons[g.file as keyof typeof categoryIcons] ?? Code2;
+          return (
+          <TerminalWindow key={g.file} title="" variant="plain" className={`min-w-0 ${g.file === "agentic_ai" ? "border-primary/50" : ""}`}>
+            <Icon className={`mb-4 h-5 w-5 ${g.file === "agentic_ai" ? "text-primary" : "text-muted-foreground"}`} aria-hidden />
+            <h3 className="break-words text-base font-semibold leading-6 text-foreground">{g.title}</h3>
             <ul className="mt-3 flex flex-wrap gap-2">{g.items.map((s) => <li key={s} className="min-w-0 max-w-full [&>span]:inline-block [&>span]:max-w-full [&>span]:break-words [&>span]:leading-5"><Tag>{s}</Tag></li>)}</ul>
           </TerminalWindow>
-        ))}
-      </div>
+        ); })}
+      </SkillsGrid>
     </Section>
   );
 }
@@ -80,25 +84,30 @@ export function Skills() {
 export function Experience() {
   const { current, training } = experience;
   return (
-    <Section id="experience" command="git log --experience" title="Professional Experience">
-      <div className="space-y-6">
-        <TerminalWindow title="current_internship.log">
+    <Section id="experience" title="Professional Experience">
+      <div className="space-y-5 border-l border-border pl-5 sm:pl-8">
+        <TerminalWindow title="" variant="plain">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0">
-              <h3 className="font-mono text-lg font-semibold text-foreground">{current.role}</h3>
-              <p className="text-muted-foreground">{current.company}</p>
+              <p className="mb-2 font-mono text-xs text-primary">Internship</p>
+              <h3 className="text-lg font-semibold text-foreground">{current.role}</h3>
+              {current.company && !current.company.includes("[") && <p className="mt-1 text-muted-foreground">{current.company}</p>}
             </div>
-            <p className="shrink-0 font-mono text-sm text-muted-foreground">{current.dates}</p>
+            {current.dates && !current.dates.includes("[") && <p className="shrink-0 font-mono text-sm text-muted-foreground">{current.dates}</p>}
           </div>
-          <p className="mt-4 font-mono text-sm"><span className="text-muted-foreground">project: </span><span className="text-primary">{current.project}</span></p>
+          <p className="mt-4 text-sm"><span className="text-muted-foreground">Associated project · </span><span className="font-medium text-primary">{current.project}</span></p>
+          <ul className="mt-3 flex flex-wrap gap-2" aria-label="Internship technologies">
+            {projects.find((project) => project.slug === "itsm-desk-agent")?.tech.map((technology) => <li key={technology}><Tag>{technology}</Tag></li>)}
+          </ul>
           <ul className="mt-3 space-y-2">
             {current.points.map((p) => <li key={p} className="flex gap-2 text-muted-foreground"><span className="font-mono text-primary">›</span>{p}</li>)}
           </ul>
         </TerminalWindow>
-        <TerminalWindow title="training.log">
+        <TerminalWindow title="" variant="plain">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0">
-              <h3 className="font-mono font-semibold text-foreground"><Briefcase className="mr-2 inline h-4 w-4 text-primary" aria-hidden />{training.title}</h3>
+              <p className="mb-2 font-mono text-xs text-muted-foreground">Training experience</p>
+              <h3 className="text-lg font-semibold text-foreground"><Briefcase className="mr-2 inline h-4 w-4 text-muted-foreground" aria-hidden />{training.title}</h3>
               <p className="text-muted-foreground">{training.org}</p>
             </div>
             <p className="shrink-0 font-mono text-sm text-muted-foreground">{training.dates} · {training.location}</p>
