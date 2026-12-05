@@ -19,7 +19,7 @@ export function TerminalWindow({ title, children, className = "", variant = "ter
   );
 }
 
-export function Section({ id, command, title, children }: { id: string; command?: string; title: string; children: ReactNode }) {
+export function Section({ id, command, title, subtitle, cursor = false, children }: { id: string; command?: string; title: string; subtitle?: string; cursor?: boolean; children: ReactNode }) {
   const reduceMotion = useReducedMotion();
   return (
     <section id={id} className={`scroll-mt-20 ${command ? "py-16 sm:py-20" : "py-12 sm:py-16"}`}>
@@ -30,7 +30,11 @@ export function Section({ id, command, title, children }: { id: string; command?
         transition={{ duration: reduceMotion ? 0 : 0.4 }}
       >
         {command && <p className="font-mono text-sm text-primary">$ {command}</p>}
-        <h2 className={`${command ? "mt-2 font-mono" : "border-l-2 border-primary pl-4"} mb-7 text-2xl font-bold text-foreground sm:text-3xl`}>{title}</h2>
+        <h2 className={`${command || cursor ? `${command ? "mt-2 " : ""}font-mono` : "border-l-2 border-primary pl-4"} ${subtitle ? "mb-2" : "mb-7"} text-2xl font-bold text-foreground sm:text-3xl`}>
+          {title}
+          {cursor && <span className="cursor-blink ml-2 inline-block h-6 w-2.5 translate-y-0.5 bg-primary" aria-hidden />}
+        </h2>
+        {subtitle && <p className="mb-7 text-sm leading-6 text-muted-foreground sm:text-base">{subtitle}</p>}
         {children}
       </motion.div>
     </section>

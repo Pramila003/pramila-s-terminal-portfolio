@@ -45,9 +45,12 @@ export const skills: { title: string; file: string; items: string[] }[] = [
 
 export const experience = {
   current: {
-    role: "AI & Backend Development Intern",
-    company: "[Company Name]", // edit
-    dates: "[Start Date] – Present", // edit
+    role: "AI Development Intern",
+    company: "Meltx Software Solutions Private Limited",
+    dates: "27 July 2026 – Present",
+    location: "Pune, Maharashtra, India",
+    employmentType: "Internship",
+    status: "Current",
     project: "ITSM Desk Agent",
     points: [
       "Developing intelligent AI agents for IT service management operations.",
@@ -60,10 +63,18 @@ export const experience = {
     ],
   },
   training: {
-    title: "Zensar ESD Program",
-    org: "SkillBoosters",
+    title: "Software Development Training Program",
+    org: "Zensar ESD Program",
+    project: "SkillBoosters",
     dates: "January 2025 – February 2025",
-    location: "Pune",
+    location: "Pune, Maharashtra, India",
+    type: "Training Program",
+    points: [
+      "Participated in an employability skill development program focused on software development.",
+      "Contributed to the development of an online learning and course publishing platform called SkillBoosters.",
+      "Collaborated with team members on application development.",
+      "Applied programming and software engineering fundamentals to practical projects.",
+    ],
   },
 };
 

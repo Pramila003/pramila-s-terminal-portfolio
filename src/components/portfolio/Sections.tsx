@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Download, Mail, MapPin, Briefcase, GraduationCap, FileText, Code2, BrainCircuit, Server, Database, ScanText, PanelsTopLeft, Wrench, ChartNoAxesCombined } from "lucide-react";
+import { ArrowRight, Download, Mail, MapPin, Briefcase, CalendarDays, GraduationCap, FileText, Code2, BrainCircuit, Server, Database, ScanText, PanelsTopLeft, Wrench, ChartNoAxesCombined } from "lucide-react";
 import { about, contact, education, experience, profile, projects, skills, type Project } from "@/data/portfolio";
 import { LinkButton, Section, Tag, TerminalWindow } from "./Terminal";
 import { TypingRoles } from "./TypingRoles";
@@ -83,37 +83,67 @@ export function Skills() {
 
 export function Experience() {
   const { current, training } = experience;
+  const technologies = projects.find((project) => project.slug === "itsm-desk-agent")?.tech ?? [];
   return (
-    <Section id="experience" title="Professional Experience">
-      <div className="space-y-5 border-l border-border pl-5 sm:pl-8">
-        <TerminalWindow title="" variant="plain">
-          <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-            <div className="min-w-0">
-              <p className="mb-2 font-mono text-xs text-primary">Internship</p>
-              <h3 className="text-lg font-semibold text-foreground">{current.role}</h3>
-              {current.company && !current.company.includes("[") && <p className="mt-1 text-muted-foreground">{current.company}</p>}
+    <Section id="experience" title="Professional Experience" subtitle="My journey in software development and artificial intelligence." cursor>
+      <ol className="relative ml-1 space-y-6 before:absolute before:bottom-5 before:left-[19px] before:top-5 before:w-px before:bg-primary/40 sm:ml-2">
+        <li className="relative pl-14 sm:pl-16">
+          <span className="absolute left-0 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-lg border border-primary/40 bg-card text-primary" aria-hidden>
+            <Briefcase className="h-4 w-4" />
+          </span>
+          <TerminalWindow title="" variant="plain" className="hover:border-primary/60">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h3 className="break-words text-xl font-bold leading-7 text-foreground">{current.role}</h3>
+                <p className="mt-1.5 break-words font-medium leading-6 text-primary">{current.company}</p>
+              </div>
+              <span className="shrink-0 rounded border border-primary/40 bg-primary/10 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-primary">{current.status}</span>
             </div>
-            {current.dates && !current.dates.includes("[") && <p className="shrink-0 font-mono text-sm text-muted-foreground">{current.dates}</p>}
-          </div>
-          <p className="mt-4 text-sm"><span className="text-muted-foreground">Associated project · </span><span className="font-medium text-primary">{current.project}</span></p>
-          <ul className="mt-3 flex flex-wrap gap-2" aria-label="Internship technologies">
-            {projects.find((project) => project.slug === "itsm-desk-agent")?.tech.map((technology) => <li key={technology}><Tag>{technology}</Tag></li>)}
-          </ul>
-          <ul className="mt-3 space-y-2">
-            {current.points.map((p) => <li key={p} className="flex gap-2 text-muted-foreground"><span className="font-mono text-primary">›</span>{p}</li>)}
-          </ul>
-        </TerminalWindow>
-        <TerminalWindow title="" variant="plain">
-          <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-            <div className="min-w-0">
-              <p className="mb-2 font-mono text-xs text-muted-foreground">Training experience</p>
-              <h3 className="text-lg font-semibold text-foreground"><Briefcase className="mr-2 inline h-4 w-4 text-muted-foreground" aria-hidden />{training.title}</h3>
-              <p className="text-muted-foreground">{training.org}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+              <span className="flex items-center gap-2"><CalendarDays className="h-4 w-4 shrink-0 text-primary" aria-hidden />{current.dates}</span>
+              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden />{current.location}</span>
+              <span className="rounded border border-border px-2 py-0.5 font-mono text-xs">{current.employmentType}</span>
             </div>
-            <p className="shrink-0 font-mono text-sm text-muted-foreground">{training.dates} · {training.location}</p>
-          </div>
-        </TerminalWindow>
-      </div>
+            <div className="mt-5 border-t border-border" />
+            <p className="mt-5 text-sm"><span className="text-muted-foreground">Associated project · </span><span className="font-medium text-primary">{current.project}</span></p>
+            <ul className="mt-4 space-y-2.5">
+              {current.points.map((point) => (
+                <li key={point} className="flex gap-3 text-sm leading-6 text-muted-foreground">
+                  <span className="mt-[9px] h-1.5 w-1.5 shrink-0 bg-primary" aria-hidden />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Internship technologies">
+              {technologies.map((technology) => <li key={technology}><Tag>{technology}</Tag></li>)}
+            </ul>
+          </TerminalWindow>
+        </li>
+        <li className="relative pl-14 sm:pl-16">
+          <span className="absolute left-0 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-lg border border-primary/40 bg-card text-primary" aria-hidden>
+            <Briefcase className="h-4 w-4" />
+          </span>
+          <TerminalWindow title="" variant="plain" className="hover:border-primary/60">
+            <h3 className="break-words text-xl font-bold leading-7 text-foreground">{training.title}</h3>
+            <p className="mt-1.5 break-words font-medium leading-6 text-primary">{training.org}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+              <span className="flex items-center gap-2"><CalendarDays className="h-4 w-4 shrink-0 text-primary" aria-hidden />{training.dates}</span>
+              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden />{training.location}</span>
+              <span className="rounded border border-border px-2 py-0.5 font-mono text-xs">{training.type}</span>
+            </div>
+            <div className="mt-5 border-t border-border" />
+            <p className="mt-5 text-sm"><span className="text-muted-foreground">Project · </span><span className="font-medium text-primary">{training.project}</span></p>
+            <ul className="mt-4 space-y-2.5">
+              {training.points.map((point) => (
+                <li key={point} className="flex gap-3 text-sm leading-6 text-muted-foreground">
+                  <span className="mt-[9px] h-1.5 w-1.5 shrink-0 bg-primary" aria-hidden />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </TerminalWindow>
+        </li>
+      </ol>
     </Section>
   );
 }

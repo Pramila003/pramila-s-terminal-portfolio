@@ -17,3 +17,8 @@
 - [x] Connect verified email, LinkedIn, GitHub, and location using centralized profile data.
 - [x] Replace Contact with four cards, availability, email action, and native resume download.
 - [x] Verify contact actions and layout on mobile, tablet, and desktop; run regression tests.
+
+# Professional Experience timeline
+- [x] Add the confirmed internship and training details without changing other sections.
+- [x] Build the connected timeline, heading cursor, metadata, square bullets, and technology tags.
+- [x] Test the content and verify navigation, reduced motion, and responsive layouts.
