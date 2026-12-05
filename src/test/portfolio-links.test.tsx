@@ -1,4 +1,4 @@
-import { render, screen, cleanup } from "@testing-library/react";
+import { fireEvent, render, screen, cleanup, waitFor } from "@testing-library/react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { profile } from "@/data/portfolio";
 import { LinkButton } from "@/components/portfolio/Terminal";
@@ -28,8 +28,22 @@ describe("Owner-provided portfolio links", () => {
   it("uses the owner-provided email for the contact card and email action", () => {
     expect(profile.email).toBe("pramilayamgar2705@gmail.com");
     render(<Contact />);
-    expect(screen.getByRole("link", { name: "Email pramilayamgar2705@gmail.com" })).toHaveAttribute("href", "mailto:pramilayamgar2705@gmail.com");
+    expect(screen.getByText(profile.email)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Send me an email" })).toHaveAttribute("href", "mailto:pramilayamgar2705@gmail.com");
+  });
+  it("opens Gmail compose with the verified recipient and subject", () => {
+    render(<Contact />);
+    const gmail = screen.getByRole("link", { name: "Open Gmail" });
+    expect(gmail).toHaveAttribute("href", "https://mail.google.com/mail/?view=cm&fs=1&to=pramilayamgar2705%40gmail.com&su=Portfolio%20Inquiry");
+    expect(gmail).toHaveAttribute("target", "_blank");
+  });
+  it("copies the email address and shows confirmation", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    render(<Contact />);
+    fireEvent.click(screen.getByRole("button", { name: "Copy Email" }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(profile.email));
+    expect(screen.getByRole("button", { name: "Email copied!" })).toBeInTheDocument();
   });
   it("uses the owner's confirmed location", () => {
     expect(profile.location).toBe("Pune, Maharashtra, India");

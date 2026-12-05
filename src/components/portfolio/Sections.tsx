@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Download, Mail, MapPin, Briefcase, CalendarDays, GraduationCap, FileText, Code2, BrainCircuit, Server, Database, ScanText, PanelsTopLeft, Wrench, ChartNoAxesCombined, Bot, Check, LockKeyhole, ShieldCheck, type LucideIcon } from "lucide-react";
+import { ArrowRight, Copy, Download, Mail, MapPin, Briefcase, CalendarDays, GraduationCap, FileText, Code2, BrainCircuit, Server, Database, ScanText, PanelsTopLeft, Wrench, ChartNoAxesCombined, Bot, Check, LockKeyhole, ShieldCheck, type LucideIcon } from "lucide-react";
 import { about, contact, education, experience, filterProjects, projectCategories, profile, projects, skills, type Project, type ProjectCategory, type ProjectIcon } from "@/data/portfolio";
 import { LinkButton, Section, Tag, TerminalWindow } from "./Terminal";
 import { TypingRoles } from "./TypingRoles";
@@ -408,7 +409,19 @@ function LinkPilotProjectCard({ project: p }: { project: Project }) {
 }
 
 export function Contact() {
+  const [copied, setCopied] = useState(false);
   const cardClass = "flex min-h-32 min-w-0 items-start gap-4 rounded-lg border border-border bg-card p-5 transition-colors sm:p-6";
+  const gmailHref = profile.email ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent("Portfolio Inquiry")}` : "";
+  const copyEmail = async () => {
+    if (!profile.email || !navigator.clipboard) return;
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  };
   const contacts = [
     { title: "Email", description: profile.email, href: profile.email ? `mailto:${profile.email}` : "", icon: Mail },
     { title: "LinkedIn", description: "Connect with me", href: profile.linkedin, icon: LinkedinIcon },
@@ -420,6 +433,12 @@ export function Contact() {
         <p className="leading-relaxed text-muted-foreground">{contact.description}</p>
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {contacts.map(({ title, description, href, icon: Icon }) => {
+            if (title === "Email") {
+              return <div key={title} className={cardClass}>
+                <Icon className="mt-0.5 h-6 w-6 shrink-0 text-primary" aria-hidden />
+                <div className="min-w-0 flex-1"><span className="block text-base font-semibold text-foreground">{title}</span><div className="mt-2 flex flex-wrap items-center gap-2"><span className="min-w-0 break-words text-sm font-normal leading-6 text-muted-foreground [overflow-wrap:anywhere]">{description}</span><Button type="button" variant="outline" onClick={copyEmail} className="h-9 shrink-0 gap-1.5 border-primary/50 px-2.5 font-mono text-xs text-primary hover:bg-primary/10 hover:text-primary"><Copy className="h-3.5 w-3.5" />{copied ? "Email copied!" : "Copy Email"}</Button></div></div>
+              </div>;
+            }
             const contents = <><Icon className="mt-0.5 h-6 w-6 shrink-0 text-primary" aria-hidden /><span className="min-w-0"><span className="block text-base font-semibold text-foreground">{title}</span><span className="mt-2 block break-words text-sm font-normal leading-6 text-muted-foreground [overflow-wrap:anywhere]">{description}</span></span></>;
             return href ? (
               <Button key={title} asChild variant="ghost" className={`${cardClass} h-auto justify-start whitespace-normal text-left hover:border-primary/60 hover:bg-card [&_svg]:size-6`}>
@@ -435,6 +454,7 @@ export function Contact() {
         <p className="mt-6 flex items-center gap-2.5 text-sm text-primary/80"><span className="h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden />{contact.availability}</p>
         <div className="mt-5 flex flex-wrap gap-3">
           <LinkButton href={profile.email ? `mailto:${profile.email}` : ""} variant="primary"><Mail className="h-4 w-4" />Send me an email</LinkButton>
+           {gmailHref && <Button asChild variant="outline" className="h-auto min-h-11 border-primary bg-transparent font-mono font-normal text-primary hover:bg-primary/10 hover:text-primary"><a href={gmailHref} target="_blank" rel="noopener noreferrer"><Mail className="h-4 w-4" />Open Gmail</a></Button>}
           <Button asChild variant="outline" className="h-auto min-h-11 border-primary bg-transparent font-mono font-normal text-primary hover:bg-primary/10 hover:text-primary"><a href={profile.resume} download><Download className="h-4 w-4" />Download Resume</a></Button>
         </div>
       </div>
