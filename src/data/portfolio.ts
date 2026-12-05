@@ -5,10 +5,17 @@ export const profile = {
   roles: ["Agentic AI Developer", "Python Developer", "Backend Developer", "Generative AI Enthusiast"],
   description:
     "I build intelligent AI agents, scalable backend systems and automation workflows using Python, FastAPI, LangChain, LangGraph and modern AI technologies. I enjoy solving real-world problems by combining artificial intelligence with reliable software engineering.",
-  email: "", // e.g. "pramila@example.com"
+  email: "pramilayamgar2705@gmail.com",
   github: "https://github.com/Pramila003",
-  linkedin: "", // e.g. "https://www.linkedin.com/in/your-profile"
+  linkedin: "https://www.linkedin.com/in/pramila-yamgar/",
+  location: "Pune, Maharashtra, India",
   resume: "/Pramila_Yamgar_Resume.pdf",
+};
+
+export const contact = {
+  title: "Let's Connect",
+  description: "I'm open to opportunities in AI, Generative AI, Agentic AI and Backend Development. Whether you have a job opportunity, an interesting project or simply want to discuss technology, feel free to reach out.",
+  availability: "Open to professional opportunities",
 };
 
 export const about = [

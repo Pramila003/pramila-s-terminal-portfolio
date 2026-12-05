@@ -1,19 +1,38 @@
 import { render, screen, cleanup } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { profile } from "@/data/portfolio";
 import { LinkButton } from "@/components/portfolio/Terminal";
+import { Contact } from "@/components/portfolio/Sections";
 import { readFileSync } from "node:fs";
 
 afterEach(cleanup);
+beforeAll(() => {
+  vi.stubGlobal("IntersectionObserver", class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  });
+});
+afterAll(() => vi.unstubAllGlobals());
 
 describe("Owner-provided portfolio links", () => {
   it("uses the verified GitHub profile", () => {
     expect(profile.github).toBe("https://github.com/Pramila003");
   });
-  it("keeps LinkedIn disabled until a valid URL is provided", () => {
-    expect(profile.linkedin).toBe("");
+  it("uses the owner-provided LinkedIn profile in a new tab", () => {
+    expect(profile.linkedin).toBe("https://www.linkedin.com/in/pramila-yamgar/");
     render(<LinkButton href={profile.linkedin}>LinkedIn</LinkButton>);
-    expect(screen.getByRole("button", { name: "LinkedIn" })).toBeDisabled();
+    expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/pramila-yamgar/");
+    expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("target", "_blank");
+  });
+  it("uses the owner-provided email for the contact card and email action", () => {
+    expect(profile.email).toBe("pramilayamgar2705@gmail.com");
+    render(<Contact />);
+    expect(screen.getByRole("link", { name: "Email pramilayamgar2705@gmail.com" })).toHaveAttribute("href", "mailto:pramilayamgar2705@gmail.com");
+    expect(screen.getByRole("link", { name: "Send me an email" })).toHaveAttribute("href", "mailto:pramilayamgar2705@gmail.com");
+  });
+  it("uses the owner's confirmed location", () => {
+    expect(profile.location).toBe("Pune, Maharashtra, India");
   });
   it("uses the exact case-sensitive path of the real uploaded PDF", () => {
     expect(profile.resume).toBe("/Pramila_Yamgar_Resume.pdf");
@@ -27,11 +46,12 @@ describe("Owner-provided portfolio links", () => {
     expect(link).toHaveAttribute("download");
     expect(link).not.toHaveAttribute("target");
   });
-  it("opens the contact resume in a new tab", () => {
-    render(<LinkButton href={profile.resume} newTab>Resume</LinkButton>);
-    const link = screen.getByRole("link", { name: "Resume" });
+  it("preserves native resume download from the contact section", () => {
+    render(<Contact />);
+    const link = screen.getByRole("link", { name: "Download Resume" });
     expect(link).toHaveAttribute("href", "/Pramila_Yamgar_Resume.pdf");
-    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("download");
+    expect(link).not.toHaveAttribute("target");
   });
   it("keeps resume downloads disabled when no URL is provided", () => {
     render(<LinkButton href="" download>Download Resume</LinkButton>);

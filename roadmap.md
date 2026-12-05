@@ -12,3 +12,8 @@
 # Modern terminal-inspired presentation
 - [x] Refine navigation, hero, About/Education, skills layout, and experience without changing protected content.
 - [x] Verify mobile, tablet, desktop, navigation, animation, all skills, and resume actions.
+
+# Contact update
+- [x] Connect verified email, LinkedIn, GitHub, and location using centralized profile data.
+- [x] Replace Contact with four cards, availability, email action, and native resume download.
+- [x] Verify contact actions and layout on mobile, tablet, and desktop; run regression tests.

@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Download, Mail, Briefcase, GraduationCap, FileText, Code2, BrainCircuit, Server, Database, ScanText, PanelsTopLeft, Wrench, ChartNoAxesCombined } from "lucide-react";
-import { about, education, experience, profile, projects, skills, type Project } from "@/data/portfolio";
+import { ArrowRight, Download, Mail, MapPin, Briefcase, GraduationCap, FileText, Code2, BrainCircuit, Server, Database, ScanText, PanelsTopLeft, Wrench, ChartNoAxesCombined } from "lucide-react";
+import { about, contact, education, experience, profile, projects, skills, type Project } from "@/data/portfolio";
 import { LinkButton, Section, Tag, TerminalWindow } from "./Terminal";
 import { TypingRoles } from "./TypingRoles";
 import { GithubIcon, LinkedinIcon } from "./Icons";
@@ -174,19 +174,36 @@ function ProjectCard({ project: p }: { project: Project }) {
 }
 
 export function Contact() {
+  const cardClass = "flex min-h-32 min-w-0 items-start gap-4 rounded-lg border border-border bg-card p-5 transition-colors sm:p-6";
+  const contacts = [
+    { title: "Email", description: profile.email, href: profile.email ? `mailto:${profile.email}` : "", icon: Mail },
+    { title: "LinkedIn", description: "Connect with me", href: profile.linkedin, icon: LinkedinIcon },
+    { title: "GitHub", description: "Explore my repositories", href: profile.github, icon: GithubIcon },
+  ];
   return (
-    <Section id="contact" command="./contact.sh" title="Get In Touch">
-      <TerminalWindow title="contact.sh">
-        <p className="max-w-2xl leading-relaxed text-muted-foreground">
-          Interested in AI development, backend engineering and intelligent automation opportunities. Let's connect and build something meaningful.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <LinkButton href={profile.email ? `mailto:${profile.email}` : ""} variant="primary"><Mail className="h-4 w-4" />Email</LinkButton>
-          <LinkButton href={profile.linkedin}><LinkedinIcon className="h-4 w-4" />LinkedIn</LinkButton>
-          <LinkButton href={profile.github}><GithubIcon className="h-4 w-4" />GitHub</LinkButton>
-           <LinkButton href={profile.resume} newTab><FileText className="h-4 w-4" />Resume</LinkButton>
+    <Section id="contact" title={contact.title}>
+      <div className="max-w-3xl">
+        <p className="leading-relaxed text-muted-foreground">{contact.description}</p>
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {contacts.map(({ title, description, href, icon: Icon }) => {
+            const contents = <><Icon className="mt-0.5 h-6 w-6 shrink-0 text-primary" aria-hidden /><span className="min-w-0"><span className="block text-base font-semibold text-foreground">{title}</span><span className="mt-2 block break-words text-sm font-normal leading-6 text-muted-foreground [overflow-wrap:anywhere]">{description}</span></span></>;
+            return href ? (
+              <Button key={title} asChild variant="ghost" className={`${cardClass} h-auto justify-start whitespace-normal text-left hover:border-primary/60 hover:bg-card [&_svg]:size-6`}>
+                <a href={href} {...(href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{contents}</a>
+              </Button>
+            ) : <Button key={title} disabled variant="ghost" className={`${cardClass} h-auto justify-start whitespace-normal text-left [&_svg]:size-6`}>{contents}</Button>;
+          })}
+          <div className={cardClass}>
+            <MapPin className="mt-0.5 h-6 w-6 shrink-0 text-primary" aria-hidden />
+            <div className="min-w-0"><h3 className="text-base font-semibold text-foreground">Location</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{profile.location}</p></div>
+          </div>
         </div>
-      </TerminalWindow>
+        <p className="mt-6 flex items-center gap-2.5 text-sm text-primary/80"><span className="h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden />{contact.availability}</p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <LinkButton href={profile.email ? `mailto:${profile.email}` : ""} variant="primary"><Mail className="h-4 w-4" />Send me an email</LinkButton>
+          <Button asChild variant="outline" className="h-auto min-h-11 border-primary bg-transparent font-mono font-normal text-primary hover:bg-primary/10 hover:text-primary"><a href={profile.resume} download><Download className="h-4 w-4" />Download Resume</a></Button>
+        </div>
+      </div>
     </Section>
   );
 }
