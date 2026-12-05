@@ -55,7 +55,7 @@ export function About() {
           <GraduationCap className="h-6 w-6 text-primary" aria-hidden />
           <h3 className="mt-3 font-mono font-semibold text-foreground">{education.degree}</h3>
           <p className="mt-2 text-sm text-muted-foreground">{education.school}</p>
-          <p className="mt-2 font-mono text-sm text-primary">{education.status}</p>
+           <p className="mt-2 font-mono text-sm text-primary">Graduated: {education.graduation}</p>
         </TerminalWindow>
       </div>
     </Section>
@@ -175,7 +175,7 @@ export function Contact() {
           <LinkButton href={profile.email ? `mailto:${profile.email}` : ""} variant="primary"><Mail className="h-4 w-4" />Email</LinkButton>
           <LinkButton href={profile.linkedin}><LinkedinIcon className="h-4 w-4" />LinkedIn</LinkButton>
           <LinkButton href={profile.github}><GithubIcon className="h-4 w-4" />GitHub</LinkButton>
-          <LinkButton href={profile.resume}><FileText className="h-4 w-4" />Resume</LinkButton>
+           <LinkButton href={profile.resume} newTab><FileText className="h-4 w-4" />Resume</LinkButton>
         </div>
       </TerminalWindow>
     </Section>

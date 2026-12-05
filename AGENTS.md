@@ -32,3 +32,5 @@ use the editor.
 - Portfolio content lives in src/data/portfolio.ts; components read from it so the owner edits one file. An empty URL renders a disabled button, never a dead link.
 - Keep the mobile menu positioned below the sticky header rather than in its flow so anchor clearance stays stable when the menu closes.
 - Respect reduced motion with Framer Motion's preference hook and CSS overrides so entrance effects, typing, cursor blinking, and scrolling remain accessible.
+- Track the home page's active navigation section from scroll position, not just the URL hash, so manual scrolling and case-study returns highlight the visible section.
+- Keep the supplied resume in public at its configured case-sensitive path so native downloads and direct PDF navigation work without app routing.

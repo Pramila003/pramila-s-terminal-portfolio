@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { forwardRef, useEffect, useRef, useState, type ComponentProps } from "react";
+import { createLink, Link, useLocation } from "@tanstack/react-router";
 import { Menu, X, FileText } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
@@ -13,10 +13,47 @@ const items = [
   { id: "contact", label: "./contact" },
 ];
 
+// Router page activity is shared by every home-page anchor; section activity is not.
+const SectionLink = createLink(forwardRef<HTMLAnchorElement, ComponentProps<"a"> & { sectionActive: boolean }>(
+  function SectionAnchor({ sectionActive, ...props }, ref) {
+    return <a {...props} ref={ref} aria-current={sectionActive ? "location" : undefined} />;
+  },
+));
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+  const pathname = useLocation({ select: (location) => location.pathname });
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (pathname !== "/") return;
+    let frame = 0;
+    const updateActiveSection = () => {
+      frame = 0;
+      const clearance = (headerRef.current?.getBoundingClientRect().bottom ?? 64) + 100;
+      let current = "home";
+      for (const item of items) {
+        const section = document.getElementById(item.id);
+        if (section && section.getBoundingClientRect().top <= clearance) current = item.id;
+      }
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = "contact";
+      setActiveSection(current);
+    };
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateActiveSection);
+    };
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, [pathname]);
+  const isActive = (id: string) => pathname === "/" && activeSection === id;
+  const linkClass = (id: string) => `cursor-pointer rounded font-mono text-sm transition-colors hover:text-primary ${isActive(id) ? "text-primary" : "text-navigation-foreground"}`;
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
     const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
@@ -47,9 +84,9 @@ export function Navbar() {
         <ul className="hidden items-center gap-1 lg:flex">
           {items.map((i) => (
             <li key={i.id}>
-              <Link to="/" hash={i.id} className="rounded px-3 py-1.5 font-mono text-sm text-muted-foreground transition-colors hover:text-primary">
+              <SectionLink to="/" hash={i.id} hashScrollIntoView={{ behavior: "auto", block: "start" }} sectionActive={isActive(i.id)} className={`${linkClass(i.id)} px-3 py-1.5`}>
                 {i.label}
-              </Link>
+              </SectionLink>
             </li>
           ))}
           <li className="ml-2"><ResumeLink /></li>
@@ -61,9 +98,9 @@ export function Navbar() {
         <ul id="mobile-navigation" hidden={!open} className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-t border-border bg-background px-4 py-3 lg:hidden">
           {items.map((i) => (
             <li key={i.id}>
-              <Link to="/" hash={i.id} onClick={() => setOpen(false)} className="block py-2 font-mono text-sm text-muted-foreground hover:text-primary">
+              <SectionLink to="/" hash={i.id} hashScrollIntoView={{ behavior: "auto", block: "start" }} onClick={() => setOpen(false)} sectionActive={isActive(i.id)} className={`${linkClass(i.id)} block py-2`}>
                 {i.label}
-              </Link>
+              </SectionLink>
             </li>
           ))}
           <li className="pt-2"><ResumeLink /></li>

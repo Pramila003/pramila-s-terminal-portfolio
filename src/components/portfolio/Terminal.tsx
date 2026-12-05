@@ -39,7 +39,7 @@ export function Tag({ children }: { children: ReactNode }) {
 }
 
 /** A link button; when href is empty it renders a disabled pill so no button is nonfunctional. */
-export function LinkButton({ href, children, variant = "outline", download }: { href: string; children: ReactNode; variant?: "primary" | "outline"; download?: boolean }) {
+export function LinkButton({ href, children, variant = "outline", download, newTab = false }: { href: string; children: ReactNode; variant?: "primary" | "outline"; download?: boolean; newTab?: boolean }) {
   const base = "inline-flex items-center gap-2 rounded-md px-4 py-2 font-mono text-sm transition-colors";
   const styles = variant === "primary" ? "bg-primary text-primary-foreground hover:bg-primary/85" : "border border-border text-foreground hover:border-primary hover:text-primary";
   if (!href) {
@@ -52,7 +52,7 @@ export function LinkButton({ href, children, variant = "outline", download }: { 
   const external = href.startsWith("http");
   return (
     <Button asChild variant="ghost" className={`${base} ${styles} h-auto min-h-11`}>
-    <a href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})} {...(download ? { download: true } : {})}>
+    <a href={href} {...(!download && (external || newTab) ? { target: "_blank", rel: "noreferrer" } : {})} {...(download ? { download: true } : {})}>
       {children}
     </a>
     </Button>

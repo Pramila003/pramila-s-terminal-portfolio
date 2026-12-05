@@ -8,13 +8,13 @@ export const profile = {
   email: "", // e.g. "pramila@example.com"
   github: "https://github.com/Pramila003",
   linkedin: "", // e.g. "https://www.linkedin.com/in/your-profile"
-  resume: "/Pramila_Yamgar_Resume.pdff", // e.g. a Google Drive link, or "/resume.pdf" after adding the file to public/
+  resume: "/Pramila_Yamgar_Resume.pdf",
 };
 
 export const about = [
-  "I am a final-year Computer Science and Engineering student at Zeal College of Engineering and Research, Pune, with hands-on experience in AI development, backend engineering and intelligent automation.",
-  "My current work focuses on developing agentic AI systems, integrating large language models with external tools, designing deterministic workflows and building reliable backend services.",
-  "I am particularly interested in Generative AI, multi-agent systems, Model Context Protocol, backend architecture and developing AI applications that solve practical business problems.",
+  "I am a Computer Science and Engineering graduate (2026) from Zeal College of Engineering and Research, Pune, with hands-on experience in Artificial Intelligence, backend development and intelligent automation.",
+  "My professional experience includes developing AI-powered IT service management workflows using Python, FastAPI, LangChain, LangGraph, MongoDB and Model Context Protocol (MCP). I have worked with deterministic and agentic workflows, semantic search, tool integration and human-in-the-loop systems to build more reliable AI applications.",
+  "I am passionate about Generative AI, multi-agent systems and backend engineering. I enjoy transforming complex problems into practical solutions through clean code, thoughtful system design and continuous learning.",
 ];
 
 export const skills: { title: string; file: string; items: string[] }[] = [
@@ -61,7 +61,7 @@ export const experience = {
 export const education = {
   degree: "Bachelor of Engineering — Computer Science and Engineering",
   school: "Zeal College of Engineering and Research, Pune",
-  status: "Final-year student",
+  graduation: 2026,
 };
 
 export type Project = {
