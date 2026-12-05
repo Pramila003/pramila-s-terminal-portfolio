@@ -22,3 +22,8 @@
 - [x] Add the confirmed internship and training details without changing other sections.
 - [x] Build the connected timeline, heading cursor, metadata, square bullets, and technology tags.
 - [x] Test the content and verify navigation, reduced motion, and responsive layouts.
+
+# ITSM Desk Agent project and case study
+- [ ] Update only the ITSM featured card with the confirmed project details and case-study action.
+- [ ] Build the complete 12-section case study, sticky navigation, and responsive workflow and architecture diagrams.
+- [ ] Test project rules and verify navigation, diagrams, content, and responsive layouts.

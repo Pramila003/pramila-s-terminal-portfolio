@@ -14,4 +14,11 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("keeps the existing ITSM case-study route available", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes("/case-study/itsm-desk-agent");
+
+    expect(matches.at(-1)?.routeId).toBe("/case-study/itsm-desk-agent");
+  });
 });

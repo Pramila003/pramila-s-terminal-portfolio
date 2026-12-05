@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Download, Mail, MapPin, Briefcase, CalendarDays, GraduationCap, FileText, Code2, BrainCircuit, Server, Database, ScanText, PanelsTopLeft, Wrench, ChartNoAxesCombined } from "lucide-react";
+import { ArrowRight, Download, Mail, MapPin, Briefcase, CalendarDays, GraduationCap, FileText, Code2, BrainCircuit, Server, Database, ScanText, PanelsTopLeft, Wrench, ChartNoAxesCombined, Bot, Check, LockKeyhole } from "lucide-react";
 import { about, contact, education, experience, profile, projects, skills, type Project } from "@/data/portfolio";
 import { LinkButton, Section, Tag, TerminalWindow } from "./Terminal";
 import { TypingRoles } from "./TypingRoles";
@@ -168,7 +168,54 @@ export function Projects({ filter }: { filter: string }) {
   );
 }
 
+function ItsmProjectCard({ project: p }: { project: Project }) {
+  return (
+    <TerminalWindow title="" variant="plain" className="flex h-full flex-col border-primary/30 hover:border-primary/60">
+      <div className="flex items-start justify-between gap-4">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-primary/35 bg-primary/10 text-primary" aria-hidden>
+          <Bot className="h-6 w-6" />
+        </span>
+        {p.status && <span className="rounded border border-primary/40 bg-primary/10 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-primary">{p.status}</span>}
+      </div>
+      <p className="mt-5 font-mono text-xs text-primary">{p.category}</p>
+      <h3 className="mt-2 font-mono text-xl font-bold text-foreground">{p.title}</h3>
+      {p.subtitle && <p className="mt-1.5 font-medium leading-6 text-foreground">{p.subtitle}</p>}
+      {p.role && <p className="mt-2 text-sm text-muted-foreground">Role: <span className="text-primary">{p.role}</span></p>}
+
+      <div className="mt-5 border-t border-border pt-5">
+        <p className="text-sm leading-6 text-muted-foreground">{p.description}</p>
+      </div>
+      {p.features && (
+        <div className="mt-5 border-t border-border pt-5">
+          <h4 className="text-sm font-semibold text-foreground">Key features</h4>
+          <ul className="mt-3 space-y-2.5">
+            {p.features.map((feature) => (
+              <li key={feature} className="flex gap-2.5 text-sm leading-6 text-muted-foreground">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div className="mt-5 border-t border-border pt-5">
+        <h4 className="text-sm font-semibold text-foreground">Technology stack</h4>
+        <ul className="mt-3 flex flex-wrap gap-1.5">{(p.featuredTech ?? p.tech).map((technology) => <li key={technology}><Tag>{technology}</Tag></li>)}</ul>
+      </div>
+      <div className="mt-auto pt-6">
+        <Button asChild className="h-auto min-h-11 w-full font-mono font-normal hover:bg-primary/85 sm:w-auto">
+          <Link to="/case-study/itsm-desk-agent">
+            <FileText className="h-4 w-4" />View Case Study<ArrowRight className="h-4 w-4" />
+          </Link>
+        </Button>
+        {p.sourceNote && <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-muted-foreground"><LockKeyhole className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />{p.sourceNote}</p>}
+      </div>
+    </TerminalWindow>
+  );
+}
+
 function ProjectCard({ project: p }: { project: Project }) {
+  if (p.slug === "itsm-desk-agent") return <ItsmProjectCard project={p} />;
   return (
     <TerminalWindow title={`${p.slug}/README.md`} className="flex h-full flex-col">
       <div className="flex flex-wrap items-center gap-2">
