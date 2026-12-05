@@ -145,10 +145,12 @@ export const projects: Project[] = [
   {
     slug: "travelmate-ai",
     title: "TravelMate AI",
+    subtitle: "Intelligent Multi-Agent Travel Planning Assistant",
     category: "Personal Project",
     filter: "Personal",
     description:
-      "A multi-agent travel planning application that uses specialized AI agents to assist users with personalized travel planning and itinerary generation.",
+      "An AI-powered travel planning assistant designed to simplify travel planning through specialized AI agents, intelligent task decomposition, collaborative workflows and personalized itinerary generation.",
+    features: ["Multi-agent AI architecture", "Specialized AI agent collaboration", "Intelligent task decomposition", "Personalized travel recommendations", "Budget-aware travel planning", "Structured itinerary generation", "Coordinated workflow execution"],
     tech: ["Python", "Agentic AI", "LLMs", "Multi-Agent Systems"],
     github: "",
   },
@@ -403,4 +405,47 @@ export const linkpilotCaseStudy = {
   outcomes: ["Reduce the time and effort required to create LinkedIn posts.", "Maintain a consistent professional LinkedIn presence.", "Automate repetitive content creation tasks.", "Generate technically relevant project-based posts using GitHub information.", "Improve content quality through evaluation and refinement.", "Maintain complete control over publishing.", "Build a reliable personal AI automation assistant."],
   learnings: "Through the development of LinkPilot AI, I am strengthening my practical understanding of agentic AI architecture, LangGraph workflow orchestration, MCP integration, OAuth authentication, external API integration, conversational state management and human-in-the-loop systems. This project also provides an opportunity to apply AI engineering concepts to a real problem in my daily professional life.",
   statusNotice: "LinkPilot AI is an independent personal project developed exclusively for my own use. It is currently under active development, with additional automation capabilities planned for future releases. This project is not affiliated with or endorsed by LinkedIn or GitHub.",
+};
+
+export const travelmateCaseStudy = {
+  overview: [
+    "TravelMate AI is an AI-powered travel planning assistant designed to simplify the process of planning trips through intelligent multi-agent collaboration.",
+    "The project explores how multiple specialized AI agents can work together to understand travel requirements, gather relevant information, generate personalized recommendations and prepare structured travel itineraries.",
+    "Instead of relying on a single AI agent to handle the entire travel planning process, TravelMate AI follows a multi-agent approach in which different responsibilities are distributed across specialized agents. The objective is to make travel planning more personalized, organized and efficient through natural language interactions.",
+  ],
+  motivation: [
+    "Planning a trip often requires researching destinations, tourist attractions, accommodation options, transportation facilities and travel expenses. Collecting and organizing this information manually across different platforms can be time-consuming.",
+    "I wanted to explore how agentic AI could simplify this process by dividing a complex travel planning task into smaller responsibilities and allowing specialized AI agents to collaborate toward a common objective.",
+    "TravelMate AI was developed as a personal project to explore the practical implementation of multi-agent systems and intelligent workflow orchestration.",
+  ],
+  problem: [
+    "Searching for information across multiple platforms.", "Finding destinations and attractions based on personal preferences.", "Organizing activities into structured itineraries.", "Managing travel plans within a specified budget.", "Coordinating multiple aspects of a trip.", "Spending considerable time researching and comparing available options.",
+  ],
+  objectives: [
+    "Explore practical multi-agent AI architecture.", "Understand natural language travel requirements.", "Distribute complex tasks across specialized agents.", "Generate personalized travel recommendations.", "Create structured day-wise travel itineraries.", "Consider travel preferences and budget constraints.", "Coordinate information between multiple agents.", "Generate a consolidated travel plan.",
+  ],
+  technologies: [
+    { title: "Programming Language", items: ["Python"] }, { title: "AI Approach", items: ["Agentic AI", "Large Language Models"] }, { title: "Architecture", items: ["Multi-Agent Systems"] },
+  ],
+  agents: [
+    { title: "Travel Planning Agent", description: "Understands travel requirements and coordinates the overall planning process.", responsibilities: ["Identify the destination.", "Understand travel duration.", "Identify travel preferences.", "Understand budget constraints.", "Coordinate specialized agents."] },
+    { title: "Destination Research Agent", description: "Collects relevant destination information.", responsibilities: ["Identify tourist attractions.", "Explore local activities.", "Recommend places to visit.", "Gather destination-specific information."] },
+    { title: "Accommodation Agent", description: "Identifies suitable accommodation options.", responsibilities: ["Consider accommodation preferences.", "Identify suitable locations.", "Consider budget constraints.", "Generate accommodation recommendations."] },
+    { title: "Transportation Agent", description: "Explores transportation requirements.", responsibilities: ["Identify transportation options.", "Consider connectivity between destinations.", "Support efficient travel planning."] },
+    { title: "Budget Planning Agent", description: "Organizes estimated travel expenses.", responsibilities: ["Estimate accommodation expenses.", "Consider transportation costs.", "Estimate activity-related expenses.", "Prepare an overall budget breakdown."] },
+    { title: "Itinerary Planning Agent", description: "Combines information from specialized agents into a structured travel itinerary.", responsibilities: ["Organize activities day by day.", "Combine destination recommendations.", "Consider travel duration and preferences.", "Generate a consolidated travel plan."] },
+  ],
+  features: [
+    { title: "Natural Language Travel Planning", description: "Allows travel requirements to be expressed through conversational language.", verified: false }, { title: "Multi-Agent Collaboration", description: "Distributes travel planning responsibilities across specialized AI agents working toward a common objective.", verified: false }, { title: "Personalized Recommendations", description: "Generates travel suggestions based on destination, budget, duration and individual preferences.", verified: false }, { title: "Intelligent Task Decomposition", description: "Breaks complex travel planning requests into smaller, manageable tasks.", verified: false }, { title: "Destination Exploration", description: "Provides relevant information about tourist attractions, local activities and places of interest.", verified: false }, { title: "Budget-Aware Planning", description: "Considers specified budget constraints while preparing recommendations and estimated expenses.", verified: false }, { title: "Structured Itinerary Generation", description: "Organizes available recommendations into a structured day-wise travel plan.", verified: false }, { title: "Consolidated Travel Response", description: "Combines multiple agent outputs into a unified and readable response.", verified: false },
+  ],
+  workflow: ["Travel Request", "Requirement Identification", "Task Decomposition", "Specialized Agent Execution", "Information Consolidation", "Itinerary Generation", "Final Travel Plan"],
+  challenges: [
+    { title: "Handling Complex Travel Requests", problem: "Travel planning involves multiple interconnected responsibilities that can be difficult to manage through a single AI agent.", solution: "Divide the overall planning task into smaller responsibilities and distribute them across specialized agents." }, { title: "Agent Responsibility Management", problem: "Multiple agents may generate overlapping or irrelevant information when their responsibilities are not clearly defined.", solution: "Define clear agent roles, objectives and expected outputs to maintain separation of responsibilities." }, { title: "Information Sharing Between Agents", problem: "Individual agent outputs must be available to other relevant agents to generate a consistent travel plan.", solution: "Use coordinated workflow execution and shared planning context to support information exchange." }, { title: "Maintaining Travel Constraints", problem: "Generated recommendations may not align with the specified budget, travel duration or personal preferences.", solution: "Preserve relevant travel requirements throughout the planning workflow and use them as context during recommendation generation." }, { title: "Consolidating Multiple Agent Outputs", problem: "Individual agent responses may be fragmented, inconsistent or difficult to understand.", solution: "Introduce a final consolidation stage that organizes relevant information into a unified travel itinerary." }, { title: "Reliability of Travel Information", problem: "Travel prices, availability, transportation schedules and destination information may change over time.", solution: "Use appropriate external information sources where available and distinguish estimated recommendations from verified real-time information." },
+  ],
+  decisions: [
+    { title: "Why Multi-Agent Architecture?", description: "Travel planning involves multiple specialized responsibilities. A multi-agent architecture allows these responsibilities to be separated into smaller tasks rather than assigning everything to a single agent." }, { title: "Why Specialized Agents?", description: "Specialized agents provide clearer responsibility boundaries and allow individual planning components to be developed, evaluated and improved independently." }, { title: "Why Workflow Orchestration?", description: "Workflow orchestration helps coordinate agent execution, manage dependencies and ensure that relevant information is available at the appropriate stage." }, { title: "Why Shared Context?", description: "Shared context helps maintain consistency across agent operations by preserving travel requirements and relevant intermediate results." }, { title: "Why Structured Output?", description: "Structured output makes the generated travel plan easier to understand, display and process within an application." }, { title: "Why Modular Architecture?", description: "A modular architecture allows individual agents, tools and planning components to be modified or extended without redesigning the entire system." },
+  ],
+  futureEnhancements: ["Real-time weather information.", "Live hotel and flight information.", "Map and route integration.", "More accurate travel expense estimation.", "Personalized travel preference memory.", "Interactive itinerary modification.", "Multi-destination travel planning.", "Improved agent evaluation and monitoring.", "Travel plan export functionality.", "Improved handling of external service failures."],
+  learnings: "Through TravelMate AI, I explored how multiple AI agents can collaborate to solve complex tasks. The project helped me understand the importance of agent specialization, task decomposition, workflow orchestration, context sharing and modular system architecture. It also provided an opportunity to explore how large language models can be used beyond basic conversational applications to build coordinated intelligent systems.",
+  summary: "TravelMate AI demonstrates the application of multi-agent AI concepts to a practical travel planning problem. The project focuses on transforming complex travel requirements into manageable tasks, coordinating specialized agents and combining their outputs into a structured travel planning experience.",
 };
