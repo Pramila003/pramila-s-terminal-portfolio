@@ -1,23 +1,40 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Navbar } from "@/components/portfolio/Navbar";
+import { Footer } from "@/components/portfolio/Footer";
+import { About, Contact, Experience, Hero, Projects, Skills, projectFilters } from "@/components/portfolio/Sections";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { category?: string } => {
+    const c = search["category"];
+    return typeof c === "string" && (projectFilters as readonly string[]).includes(c) ? { category: c } : {};
+  },
+  head: () => ({
+    meta: [
+      { title: "Pramila Yamgar — AI & Backend Developer" },
+      { name: "description", content: "Portfolio of Pramila Yamgar, AI & Backend Developer building agentic AI systems with Python, FastAPI, LangChain and LangGraph." },
+      { property: "og:title", content: "Pramila Yamgar — AI & Backend Developer" },
+      { property: "og:description", content: "Agentic AI, Generative AI and Python backend projects by Pramila Yamgar." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { category } = Route.useSearch();
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Navbar />
+      <main className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Hero />
+        <About />
+        <Skills />
+        <Experience />
+        <Projects filter={category ?? "All"} />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }

@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CaseStudyItsmDeskAgentRouteImport } from './routes/case-study/itsm-desk-agent'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CaseStudyItsmDeskAgentRoute = CaseStudyItsmDeskAgentRouteImport.update({
+  id: '/case-study/itsm-desk-agent',
+  path: '/case-study/itsm-desk-agent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/case-study/itsm-desk-agent': typeof CaseStudyItsmDeskAgentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/case-study/itsm-desk-agent': typeof CaseStudyItsmDeskAgentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/case-study/itsm-desk-agent': typeof CaseStudyItsmDeskAgentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/case-study/itsm-desk-agent'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/case-study/itsm-desk-agent'
+  id: '__root__' | '/' | '/case-study/itsm-desk-agent'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CaseStudyItsmDeskAgentRoute: typeof CaseStudyItsmDeskAgentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/case-study/itsm-desk-agent': {
+      id: '/case-study/itsm-desk-agent'
+      path: '/case-study/itsm-desk-agent'
+      fullPath: '/case-study/itsm-desk-agent'
+      preLoaderRoute: typeof CaseStudyItsmDeskAgentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CaseStudyItsmDeskAgentRoute: CaseStudyItsmDeskAgentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,148 @@
+// Edit everything shown on the portfolio here. Leave a URL as "" to hide or disable its button.
+export const profile = {
+  name: "Pramila Yamgar",
+  headline: "AI & Backend Developer",
+  roles: ["Agentic AI Developer", "Python Developer", "Backend Developer", "Generative AI Enthusiast"],
+  description:
+    "I build intelligent AI agents, scalable backend systems and automation workflows using Python, FastAPI, LangChain, LangGraph and modern AI technologies. I enjoy solving real-world problems by combining artificial intelligence with reliable software engineering.",
+  email: "", // e.g. "pramila@example.com"
+  github: "", // e.g. "https://github.com/your-username"
+  linkedin: "", // e.g. "https://www.linkedin.com/in/your-profile"
+  resume: "", // e.g. a Google Drive link, or "/resume.pdf" after adding the file to public/
+};
+
+export const about = [
+  "I am a final-year Computer Science and Engineering student at Zeal College of Engineering and Research, Pune, with hands-on experience in AI development, backend engineering and intelligent automation.",
+  "My current work focuses on developing agentic AI systems, integrating large language models with external tools, designing deterministic workflows and building reliable backend services.",
+  "I am particularly interested in Generative AI, multi-agent systems, Model Context Protocol, backend architecture and developing AI applications that solve practical business problems.",
+];
+
+export const skills: { title: string; file: string; items: string[] }[] = [
+  { title: "Programming Languages", file: "languages", items: ["Python", "Java", "SQL"] },
+  {
+    title: "AI and Machine Learning",
+    file: "ai_ml",
+    items: ["Generative AI", "Large Language Models", "Agentic AI", "Retrieval-Augmented Generation", "Natural Language Processing", "OpenAI API", "Embeddings", "Scikit-learn", "OCR"],
+  },
+  {
+    title: "Frameworks and Backend",
+    file: "backend",
+    items: ["FastAPI", "Django", "Pydantic", "LangChain", "LangGraph", "REST APIs", "Model Context Protocol (MCP)"],
+  },
+  { title: "Databases and Vector Stores", file: "databases", items: ["MongoDB", "MySQL", "SQLite", "Qdrant"] },
+  { title: "Frontend and Desktop", file: "frontend", items: ["HTML", "CSS", "JavaFX"] },
+  { title: "Developer Tools", file: "tools", items: ["Git", "GitHub", "VS Code", "LangSmith"] },
+];
+
+export const experience = {
+  current: {
+    role: "AI & Backend Development Intern",
+    company: "[Company Name]", // edit
+    dates: "[Start Date] – Present", // edit
+    project: "ITSM Desk Agent",
+    points: [
+      "Developing intelligent AI agents for IT service management operations.",
+      "Designing deterministic, suggestive and agentic workflows.",
+      "Integrating MongoDB MCP and external backend APIs.",
+      "Implementing semantic search using Qdrant and OpenAI embeddings.",
+      "Developing human-in-the-loop confirmation and workflow interruption mechanisms.",
+      "Working on conversation persistence, multilingual interaction and reliable tool execution.",
+      "Designing structured service creation workflows with fallback mechanisms.",
+    ],
+  },
+  training: {
+    title: "Zensar ESD Program",
+    org: "SkillBoosters",
+    dates: "January 2025 – February 2025",
+    location: "Pune",
+  },
+};
+
+export const education = {
+  degree: "Bachelor of Engineering — Computer Science and Engineering",
+  school: "Zeal College of Engineering and Research, Pune",
+  status: "Final-year student",
+};
+
+export type Project = {
+  slug: string;
+  title: string;
+  category: string;
+  filter: "Professional" | "Personal" | "Academic" | "Machine Learning";
+  status?: string;
+  description: string;
+  features?: string[];
+  planned?: string[];
+  tech: string[];
+  github?: string; // "" = link not added yet
+  caseStudy?: boolean;
+};
+
+export const projects: Project[] = [
+  {
+    slug: "itsm-desk-agent",
+    title: "ITSM Desk Agent",
+    category: "Professional Experience",
+    filter: "Professional",
+    description:
+      "An intelligent AI-powered IT service management assistant that combines deterministic workflows, semantic recommendations and agentic tool execution to streamline ITSM operations.",
+    features: ["Deterministic service creation workflows", "Agentic tool execution", "Semantic ticket recommendations", "Human-in-the-loop confirmation", "Workflow interruption and fallback handling", "Multilingual interaction"],
+    tech: ["Python", "FastAPI", "LangChain", "LangGraph", "MongoDB", "MCP", "Qdrant", "OpenAI"],
+    caseStudy: true,
+  },
+  {
+    slug: "linkpilot-ai",
+    title: "LinkPilot AI",
+    category: "Personal Project",
+    filter: "Personal",
+    status: "In Progress",
+    description:
+      "An AI-powered LinkedIn automation assistant designed to generate, evaluate, preview and schedule professional LinkedIn content through intelligent workflows.",
+    features: ["AI-powered post generation", "Post evaluation", "Missing-information collection", "Human approval", "LinkedIn integration"],
+    planned: ["Post scheduling"],
+    tech: ["Python", "FastAPI", "LangGraph", "MCP", "LinkedIn API"],
+    github: "",
+  },
+  {
+    slug: "travelmate-ai",
+    title: "TravelMate AI",
+    category: "Personal Project",
+    filter: "Personal",
+    description:
+      "A multi-agent travel planning application that uses specialized AI agents to assist users with personalized travel planning and itinerary generation.",
+    tech: ["Python", "Agentic AI", "LLMs", "Multi-Agent Systems"],
+    github: "",
+  },
+  {
+    slug: "smart-exam-evaluator",
+    title: "Smart Exam Evaluator",
+    category: "Academic Project",
+    filter: "Academic",
+    description:
+      "An automated exam evaluation platform that uses OCR and natural language processing to extract answers and evaluate student submissions using keyword matching and text similarity.",
+    features: ["Teacher and student roles", "Question paper and answer sheet uploads", "OCR-based text extraction", "Automated answer evaluation", "Teacher review and score adjustment"],
+    tech: ["Python", "Django", "SQLite", "Tesseract OCR", "OpenCV", "NLP"],
+    github: "",
+  },
+  {
+    slug: "handwritten-ocr",
+    title: "Handwritten OCR Using HOG + SVM",
+    category: "Machine Learning Project",
+    filter: "Machine Learning",
+    description:
+      "A classical machine learning system for handwritten character recognition using image preprocessing, character segmentation, HOG feature extraction and Support Vector Machines.",
+    tech: ["Python", "OpenCV", "Scikit-learn", "HOG", "SVM", "EMNIST"],
+    github: "",
+  },
+  {
+    slug: "rakshanet",
+    title: "RakshaNet — Women's Safety Application",
+    category: "Academic Project",
+    filter: "Academic",
+    description:
+      "A Java-based desktop application designed to improve women's safety through emergency assistance, location tracking and personal safety features.",
+    features: ["Emergency SOS", "Location tracking", "Fake call", "Emergency contacts", "Safety resources", "Firebase authentication"],
+    tech: ["Java", "JavaFX", "Firebase", "Firestore", "Twilio"],
+    github: "",
+  },
+];
