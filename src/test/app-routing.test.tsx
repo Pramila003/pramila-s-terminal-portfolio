@@ -21,4 +21,17 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).toBe("/case-study/itsm-desk-agent");
   });
+
+  it.each([
+    ["/case-study/itsm-desk-agent", "/case-study/itsm-desk-agent"],
+    ["/case-study/road-object-detection", "/case-study/road-object-detection"],
+    ["/projects/linkpilot-ai", "/projects/linkpilot-ai"],
+    ["/projects/travelmate-ai", "/projects/travelmate-ai"],
+    ["/projects/smart-exam-evaluator", "/projects/smart-exam-evaluator"],
+    ["/projects/handwritten-ocr", "/projects/handwritten-ocr"],
+    ["/projects/rakshanet", "/projects/rakshanet"],
+  ])("keeps the project route %s available", (path, routeId) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes(path).at(-1)?.routeId).toBe(routeId);
+  });
 });

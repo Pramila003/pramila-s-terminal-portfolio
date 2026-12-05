@@ -101,11 +101,14 @@ export const education = {
   cgpa: 8.5,
 };
 
+export const projectCategories = ["Professional", "Personal", "Academic", "Machine Learning"] as const;
+export type ProjectCategory = (typeof projectCategories)[number];
+
 export type Project = {
   slug: string;
   title: string;
   category: string;
-  filter: "Professional" | "Personal" | "Academic" | "Machine Learning";
+  filters: ProjectCategory[];
   status?: string;
   description: string;
   features?: string[];
@@ -119,13 +122,17 @@ export type Project = {
   sourceNote?: string;
 };
 
+export function filterProjects(projectList: readonly Project[], filter: "All" | ProjectCategory): Project[] {
+  return filter === "All" ? [...projectList] : projectList.filter((project) => project.filters.includes(filter));
+}
+
 export const projects: Project[] = [
   {
     slug: "itsm-desk-agent",
     title: "ITSM Desk Agent",
     subtitle: "AI-Powered IT Service Management Assistant",
     category: "Professional Internship Project",
-    filter: "Professional",
+    filters: ["Professional"],
     status: "Ongoing",
     role: "AI Development Intern",
     description:
@@ -148,7 +155,7 @@ export const projects: Project[] = [
     title: "AI-Powered Road Monitoring & Object Detection",
     subtitle: "Custom YOLO Fine-Tuning for Road Hazards and Environmental Object Detection",
     category: "Professional Internship Project",
-    filter: "Professional",
+    filters: ["Professional", "Machine Learning"],
     status: "Internship Project",
     description: "A computer vision-based object detection system developed to identify potholes, garbage, vehicles and pedestrians in road environments. The project focuses on custom dataset engineering, YOLO model fine-tuning, false-positive reduction and comparative evaluation of YOLOv8, YOLO11 and YOLO26. YOLO11 was selected based on observed detection quality during comparative evaluation.",
     features: ["Custom object detection dataset preparation", "Pothole and garbage detection", "Person and vehicle detection", "Bounding-box annotation management", "Duplicate and near-duplicate image identification", "Negative sample integration", "False-positive analysis and reduction", "YOLOv8, YOLO11 and YOLO26 comparison", "YOLO11 model selection", "Iterative dataset and model improvement"],
@@ -160,7 +167,7 @@ export const projects: Project[] = [
     title: "LinkPilot AI",
     subtitle: "AI-Powered Personal LinkedIn Automation Assistant",
     category: "Personal Project",
-    filter: "Personal",
+    filters: ["Personal"],
     status: "In Progress",
     description:
       "An AI-powered personal LinkedIn automation assistant designed to generate, evaluate and publish professional content using agentic workflows, GitHub MCP, LinkedIn MCP and human-in-the-loop approval. Built to automate my own repetitive LinkedIn content creation tasks.",
@@ -175,31 +182,31 @@ export const projects: Project[] = [
     title: "TravelMate AI",
     subtitle: "Intelligent Multi-Agent Travel Planning Assistant",
     category: "Personal Project",
-    filter: "Personal",
+    filters: ["Personal"],
     description:
       "An AI-powered travel planning assistant designed to simplify travel planning through specialized AI agents, intelligent task decomposition, collaborative workflows and personalized itinerary generation.",
     features: ["Multi-agent AI architecture", "Specialized AI agent collaboration", "Intelligent task decomposition", "Personalized travel recommendations", "Budget-aware travel planning", "Structured itinerary generation", "Coordinated workflow execution"],
     tech: ["Python", "Agentic AI", "LLMs", "Multi-Agent Systems"],
-    github: "",
+    github: "https://github.com/Pramila003/TravelMate-AI---a-multiagent-travel-planner-",
   },
   {
     slug: "smart-exam-evaluator",
     title: "Smart Exam Evaluator",
     subtitle: "Intelligent Answer Sheet Evaluation Using OCR & NLP",
     category: "Academic Project",
-    filter: "Academic",
+    filters: ["Academic"],
     description:
       "An intelligent Django-based examination evaluation system that combines Optical Character Recognition, Natural Language Processing, hybrid answer scoring and teacher-controlled assessment to automate answer sheet evaluation.",
     features: ["OCR-based document text extraction", "OpenCV image preprocessing", "Objective and subjective answer evaluation", "Hybrid keyword matching and text similarity scoring", "Dedicated teacher and student modules", "Automated result generation", "Teacher review and manual marks override"],
     tech: ["Python", "Django", "OpenCV", "Tesseract OCR", "Pytesseract", "NLTK", "SQLite", "NLP", "pdf2image"],
-    github: "",
+    github: "https://github.com/Pramila003/BE_Final_Project",
   },
   {
     slug: "handwritten-ocr",
     title: "Handwritten OCR Using HOG + SVM",
     subtitle: "Classical Machine Learning-Based Handwritten Character Recognition",
-    category: "Machine Learning Project",
-    filter: "Machine Learning",
+    category: "Professional Internship Project",
+    filters: ["Professional", "Machine Learning"],
     description:
       "A handwritten character recognition system developed using classical machine learning and computer vision techniques. The project combines OpenCV-based image preprocessing, Histogram of Oriented Gradients feature extraction and Support Vector Machine classification trained on the EMNIST ByClass dataset.",
     features: ["EMNIST ByClass dataset", "Handwritten character recognition", "OpenCV image preprocessing", "Otsu thresholding", "Contour-based character segmentation", "HOG feature extraction", "SVM classification using an RBF kernel", "Model training and serialization", "Character Error Rate and Word Error Rate evaluation"],
@@ -211,7 +218,7 @@ export const projects: Project[] = [
     title: "RakshaNet — Women's Safety Application",
     subtitle: "Women's Safety and Emergency Assistance Application",
     category: "Academic Project",
-    filter: "Academic",
+    filters: ["Academic"],
     description:
       "A JavaFX-based desktop application designed to support women's safety through emergency assistance, SOS alerts, trusted contact management, location-sharing functionality, fake calls, safety resources and defensive awareness.",
     features: ["JavaFX-based desktop application", "Emergency SOS assistance", "Trusted contact management", "Location-sharing functionality", "Fake call functionality", "Audio recording module", "Firebase authentication", "Firestore REST API integration", "Twilio SMS integration", "Safety awareness and self-defense resources"],

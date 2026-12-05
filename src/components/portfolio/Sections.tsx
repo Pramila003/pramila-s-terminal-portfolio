@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Download, Mail, MapPin, Briefcase, CalendarDays, GraduationCap, FileText, Code2, BrainCircuit, Server, Database, ScanText, PanelsTopLeft, Wrench, ChartNoAxesCombined, Bot, Check, LockKeyhole } from "lucide-react";
-import { about, contact, education, experience, profile, projects, skills, type Project } from "@/data/portfolio";
+import { about, contact, education, experience, filterProjects, projectCategories, profile, projects, skills, type Project, type ProjectCategory } from "@/data/portfolio";
 import { LinkButton, Section, Tag, TerminalWindow } from "./Terminal";
 import { TypingRoles } from "./TypingRoles";
 import { GithubIcon, LinkedinIcon } from "./Icons";
@@ -149,10 +149,11 @@ export function Experience() {
   );
 }
 
-export const projectFilters = ["All", "Professional", "Personal", "Academic", "Machine Learning"] as const;
+export const projectFilters = ["All", ...projectCategories] as const;
 
 export function Projects({ filter }: { filter: string }) {
-  const shown = filter === "All" ? projects : projects.filter((p) => p.filter === filter);
+  const selectedFilter = filter === "All" || projectCategories.includes(filter as ProjectCategory) ? filter as "All" | ProjectCategory : "All";
+  const shown = filterProjects(projects, selectedFilter);
   return (
     <Section id="projects" command="ls ~/projects" title="Featured Projects">
       <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
@@ -224,7 +225,7 @@ function ProjectCard({ project: p }: { project: Project }) {
   if (p.slug === "handwritten-ocr") return <HandwrittenOcrProjectCard project={p} />;
   if (p.slug === "road-object-detection") return <RoadObjectDetectionProjectCard project={p} />;
   return (
-    <TerminalWindow title={`${p.slug}/README.md`} className="flex h-full flex-col">
+    <TerminalWindow title="" variant="plain" className="flex h-full flex-col border-primary/30 hover:border-primary/60">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-mono text-xs text-primary">{p.category}</span>
         {p.status && <span className="rounded border border-warning/50 px-1.5 py-0.5 font-mono text-xs text-warning">{p.status}</span>}
@@ -249,9 +250,9 @@ function ProjectCard({ project: p }: { project: Project }) {
           <Link to="/case-study/itsm-desk-agent" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 font-mono text-sm text-primary-foreground transition-colors hover:bg-primary/85">
             <FileText className="h-4 w-4" />View Case Study
           </Link>
-        ) : (
-          <LinkButton href={p.github ?? ""}><GithubIcon className="h-4 w-4" />GitHub</LinkButton>
-        )}
+        ) : p.github ? (
+          <LinkButton href={p.github}><GithubIcon className="h-4 w-4" />GitHub</LinkButton>
+        ) : null}
       </div>
     </TerminalWindow>
   );
@@ -259,7 +260,7 @@ function ProjectCard({ project: p }: { project: Project }) {
 
 function TravelMateProjectCard({ project: p }: { project: Project }) {
   return (
-    <TerminalWindow title="travelmate-ai/README.md" className="flex h-full flex-col border-primary/30 hover:border-primary/60">
+    <TerminalWindow title="" variant="plain" className="flex h-full flex-col border-primary/30 hover:border-primary/60">
       <div className="min-w-0">
         <Link to="/projects/travelmate-ai" className="font-mono text-xl font-bold text-foreground transition-colors hover:text-primary">{p.title}</Link>
         {p.subtitle && <p className="mt-1.5 font-medium leading-6 text-foreground">{p.subtitle}</p>}
@@ -269,7 +270,7 @@ function TravelMateProjectCard({ project: p }: { project: Project }) {
       <ul className="mt-5 flex flex-wrap gap-1.5">{p.tech.map((technology) => <li key={technology}><Tag>{technology}</Tag></li>)}</ul>
       <div className="mt-auto flex flex-wrap gap-3 pt-6">
         <Button asChild className="h-auto min-h-11 font-mono font-normal hover:bg-primary/85"><Link to="/projects/travelmate-ai">View Project Details<ArrowRight className="h-4 w-4" /></Link></Button>
-        <LinkButton href={p.github ?? ""}><GithubIcon className="h-4 w-4" />GitHub</LinkButton>
+        {p.github && <LinkButton href={p.github}><GithubIcon className="h-4 w-4" />GitHub</LinkButton>}
       </div>
     </TerminalWindow>
   );
@@ -277,8 +278,9 @@ function TravelMateProjectCard({ project: p }: { project: Project }) {
 
 function SmartExamProjectCard({ project: p }: { project: Project }) {
   return (
-    <TerminalWindow title="smart-exam-evaluator/README.md" className="flex h-full flex-col border-primary/30 hover:border-primary/60">
+    <TerminalWindow title="" variant="plain" className="flex h-full flex-col border-primary/30 hover:border-primary/60">
       <div className="min-w-0">
+        <p className="font-mono text-xs text-primary">{p.category}</p>
         <Link to="/projects/smart-exam-evaluator" className="font-mono text-xl font-bold text-foreground transition-colors hover:text-primary">{p.title}</Link>
         {p.subtitle && <p className="mt-1.5 font-medium leading-6 text-foreground">{p.subtitle}</p>}
       </div>
@@ -287,7 +289,7 @@ function SmartExamProjectCard({ project: p }: { project: Project }) {
       <ul className="mt-5 flex flex-wrap gap-1.5">{p.tech.map((technology) => <li key={technology}><Tag>{technology}</Tag></li>)}</ul>
       <div className="mt-auto flex flex-wrap gap-3 pt-6">
         <Button asChild className="h-auto min-h-11 font-mono font-normal hover:bg-primary/85"><Link to="/projects/smart-exam-evaluator">View Project Details<ArrowRight className="h-4 w-4" /></Link></Button>
-        <LinkButton href={p.github ?? ""}><GithubIcon className="h-4 w-4" />GitHub</LinkButton>
+        {p.github && <LinkButton href={p.github}><GithubIcon className="h-4 w-4" />GitHub</LinkButton>}
       </div>
     </TerminalWindow>
   );
@@ -295,7 +297,7 @@ function SmartExamProjectCard({ project: p }: { project: Project }) {
 
 function RakshaNetProjectCard({ project: p }: { project: Project }) {
   return (
-    <TerminalWindow title="rakshanet/README.md" className="flex h-full flex-col border-primary/30 hover:border-primary/60">
+    <TerminalWindow title="" variant="plain" className="flex h-full flex-col border-primary/30 hover:border-primary/60">
       <div className="min-w-0">
         <Link to="/projects/rakshanet" className="font-mono text-xl font-bold text-foreground transition-colors hover:text-primary">RakshaNet</Link>
         {p.subtitle && <p className="mt-1.5 font-medium leading-6 text-foreground">{p.subtitle}</p>}
@@ -305,7 +307,7 @@ function RakshaNetProjectCard({ project: p }: { project: Project }) {
       <ul className="mt-5 flex flex-wrap gap-1.5">{p.tech.map((technology) => <li key={technology}><Tag>{technology}</Tag></li>)}</ul>
       <div className="mt-auto flex flex-wrap gap-3 pt-6">
         <Button asChild className="h-auto min-h-11 font-mono font-normal hover:bg-primary/85"><Link to="/projects/rakshanet">View Project Details<ArrowRight className="h-4 w-4" /></Link></Button>
-        <LinkButton href={p.github ?? ""}><GithubIcon className="h-4 w-4" />GitHub</LinkButton>
+        {p.github && <LinkButton href={p.github}><GithubIcon className="h-4 w-4" />GitHub</LinkButton>}
       </div>
     </TerminalWindow>
   );
@@ -313,8 +315,9 @@ function RakshaNetProjectCard({ project: p }: { project: Project }) {
 
 function HandwrittenOcrProjectCard({ project: p }: { project: Project }) {
   return (
-    <TerminalWindow title="handwritten-ocr/README.md" className="flex h-full flex-col border-primary/30 hover:border-primary/60">
+    <TerminalWindow title="" variant="plain" className="flex h-full flex-col border-primary/30 hover:border-primary/60">
       <div className="min-w-0">
+        <p className="font-mono text-xs text-primary">{p.category}</p>
         <Link to="/projects/handwritten-ocr" className="font-mono text-xl font-bold text-foreground transition-colors hover:text-primary">{p.title}</Link>
         {p.subtitle && <p className="mt-1.5 font-medium leading-6 text-foreground">{p.subtitle}</p>}
       </div>
@@ -323,7 +326,7 @@ function HandwrittenOcrProjectCard({ project: p }: { project: Project }) {
       <ul className="mt-5 flex flex-wrap gap-1.5">{p.tech.map((technology) => <li key={technology}><Tag>{technology}</Tag></li>)}</ul>
       <div className="mt-auto flex flex-wrap gap-3 pt-6">
         <Button asChild className="h-auto min-h-11 font-mono font-normal hover:bg-primary/85"><Link to="/projects/handwritten-ocr">View Project Details<ArrowRight className="h-4 w-4" /></Link></Button>
-        <LinkButton href={p.github ?? ""}><GithubIcon className="h-4 w-4" />GitHub</LinkButton>
+        {p.github && <LinkButton href={p.github}><GithubIcon className="h-4 w-4" />GitHub</LinkButton>}
       </div>
     </TerminalWindow>
   );
@@ -331,9 +334,9 @@ function HandwrittenOcrProjectCard({ project: p }: { project: Project }) {
 
 function RoadObjectDetectionProjectCard({ project: p }: { project: Project }) {
   return (
-    <TerminalWindow title="road-object-detection/README.md" className="flex h-full flex-col border-primary/30 hover:border-primary/60">
+    <TerminalWindow title="" variant="plain" className="flex h-full flex-col border-primary/30 hover:border-primary/60">
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0"><Link to="/case-study/road-object-detection" className="font-mono text-xl font-bold text-foreground transition-colors hover:text-primary">{p.title}</Link>{p.subtitle && <p className="mt-1.5 font-medium leading-6 text-foreground">{p.subtitle}</p>}</div>
+        <div className="min-w-0"><p className="font-mono text-xs text-primary">{p.category}</p><Link to="/case-study/road-object-detection" className="font-mono text-xl font-bold text-foreground transition-colors hover:text-primary">{p.title}</Link>{p.subtitle && <p className="mt-1.5 font-medium leading-6 text-foreground">{p.subtitle}</p>}</div>
         <span className="shrink-0 rounded border border-primary/40 bg-primary/10 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-primary">Internship</span>
       </div>
       <p className="mt-5 text-sm leading-6 text-muted-foreground">{p.description}</p>
@@ -346,7 +349,7 @@ function RoadObjectDetectionProjectCard({ project: p }: { project: Project }) {
 
 function LinkPilotProjectCard({ project: p }: { project: Project }) {
   return (
-    <TerminalWindow title="linkpilot-ai/README.md" className="flex h-full flex-col border-primary/30 hover:border-primary/60">
+    <TerminalWindow title="" variant="plain" className="flex h-full flex-col border-primary/30 hover:border-primary/60">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <Link to="/projects/linkpilot-ai" className="font-mono text-xl font-bold text-foreground transition-colors hover:text-primary">{p.title}</Link>
