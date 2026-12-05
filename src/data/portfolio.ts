@@ -20,18 +20,20 @@ export const about = [
 export const skills: { title: string; file: string; items: string[] }[] = [
   { title: "Programming Languages", file: "languages", items: ["Python", "Java", "SQL"] },
   {
-    title: "AI and Machine Learning",
-    file: "ai_ml",
-    items: ["Generative AI", "Large Language Models", "Agentic AI", "Retrieval-Augmented Generation", "Natural Language Processing", "OpenAI API", "Embeddings", "Scikit-learn", "OCR"],
+    title: "AI, Generative AI & Agentic AI",
+    file: "agentic_ai",
+    items: ["LangChain", "LangGraph", "OpenAI API", "LLMs", "MCP", "Agentic AI", "Multi-Agent Systems", "RAG", "Prompt Engineering", "Embeddings", "Semantic Search", "Human-in-the-Loop", "Agent Memory", "Tool Calling"],
   },
   {
-    title: "Frameworks and Backend",
+    title: "Backend Development",
     file: "backend",
-    items: ["FastAPI", "Django", "Pydantic", "LangChain", "LangGraph", "REST APIs", "Model Context Protocol (MCP)"],
+    items: ["FastAPI", "Django", "Pydantic", "REST APIs", "API Integration", "Authentication", "Webhooks"],
   },
-  { title: "Databases and Vector Stores", file: "databases", items: ["MongoDB", "MySQL", "SQLite", "Qdrant"] },
-  { title: "Frontend and Desktop", file: "frontend", items: ["HTML", "CSS", "JavaFX"] },
-  { title: "Developer Tools", file: "tools", items: ["Git", "GitHub", "VS Code", "LangSmith"] },
+  { title: "Databases & Vector Databases", file: "databases", items: ["MongoDB", "Qdrant", "MySQL", "SQLite", "Firebase Firestore"] },
+  { title: "Machine Learning & NLP", file: "ml_nlp", items: ["Scikit-learn", "NumPy", "Pandas", "OpenCV", "NLTK", "OCR", "Tesseract", "HOG", "SVM", "Text Similarity", "Image Processing", "YOLO"] },
+  { title: "Frontend & Application Development", file: "frontend", items: ["HTML5", "CSS3"] },
+  { title: "Developer Tools & Observability", file: "developer_tools", items: ["Git", "GitHub", "VS Code", "Postman", "Swagger UI", "LangSmith", "Jupyter Notebook", "uv"] },
+  { title: "Data Analytics", file: "data_analytics", items: ["Microsoft Excel", "Power BI"] },
 ];
 
 export const experience = {

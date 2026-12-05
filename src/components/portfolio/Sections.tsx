@@ -67,9 +67,9 @@ export function Skills() {
     <Section id="skills" command="ls ~/skills" title="Technical Skills">
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((g) => (
-          <TerminalWindow key={g.file} title={`${g.file}.txt`}>
-            <h3 className="font-mono text-sm font-semibold text-primary">{g.title}</h3>
-            <ul className="mt-3 flex flex-wrap gap-2">{g.items.map((s) => <li key={s}><Tag>{s}</Tag></li>)}</ul>
+          <TerminalWindow key={g.file} title={`${g.file}.txt`} className={`min-w-0 ${g.file === "agentic_ai" ? "border-primary/50" : ""}`}>
+            <h3 className="break-words font-mono text-sm font-semibold leading-6 text-primary">{g.title}</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">{g.items.map((s) => <li key={s} className="min-w-0 max-w-full [&>span]:inline-block [&>span]:max-w-full [&>span]:break-words [&>span]:leading-5"><Tag>{s}</Tag></li>)}</ul>
           </TerminalWindow>
         ))}
       </div>
