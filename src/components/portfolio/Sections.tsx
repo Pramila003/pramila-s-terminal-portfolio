@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Download, Mail, MapPin, Briefcase, CalendarDays, GraduationCap, FileText, Code2, BrainCircuit, Server, Database, ScanText, PanelsTopLeft, Wrench, ChartNoAxesCombined, Bot, Check, LockKeyhole } from "lucide-react";
-import { about, contact, education, experience, filterProjects, projectCategories, profile, projects, skills, type Project, type ProjectCategory } from "@/data/portfolio";
+import { ArrowRight, Download, Mail, MapPin, Briefcase, CalendarDays, GraduationCap, FileText, Code2, BrainCircuit, Server, Database, ScanText, PanelsTopLeft, Wrench, ChartNoAxesCombined, Bot, Check, LockKeyhole, ShieldCheck, type LucideIcon } from "lucide-react";
+import { about, contact, education, experience, filterProjects, projectCategories, profile, projects, skills, type Project, type ProjectCategory, type ProjectIcon } from "@/data/portfolio";
 import { LinkButton, Section, Tag, TerminalWindow } from "./Terminal";
 import { TypingRoles } from "./TypingRoles";
 import { GithubIcon, LinkedinIcon } from "./Icons";
@@ -216,7 +216,46 @@ function ItsmProjectCard({ project: p }: { project: Project }) {
   );
 }
 
+const projectIcons: Record<ProjectIcon, LucideIcon> = {
+  bot: Bot,
+  scan: ScanText,
+  workflow: PanelsTopLeft,
+  map: MapPin,
+  file: FileText,
+  shield: ShieldCheck,
+};
+
 function ProjectCard({ project: p }: { project: Project }) {
+  const Icon = projectIcons[p.icon];
+  const isCaseStudy = p.route.startsWith("/case-study");
+
+  return (
+    <TerminalWindow title="" variant="plain" className="flex h-full flex-col border-primary/30 transition-colors hover:border-primary/60">
+      <div className="flex items-start justify-between gap-4">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-primary/35 bg-primary/10 text-primary" aria-hidden><Icon className="h-6 w-6" /></span>
+        {p.status && <span className="rounded border border-primary/40 bg-primary/10 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-primary">{p.status}</span>}
+      </div>
+      <p className="mt-5 font-mono text-xs text-primary">{p.category}</p>
+      <h3 className="mt-2 min-w-0 font-mono text-xl font-bold text-foreground"><Link to={p.route}>{p.title}</Link></h3>
+      <p className="mt-4 text-sm leading-6 text-muted-foreground">{p.cardDescription}</p>
+      <div className="mt-5 border-t border-border pt-5">
+        <h4 className="text-sm font-semibold text-foreground">Key highlights</h4>
+        <ul className="mt-3 space-y-2">{p.featuredHighlights.map((highlight) => <li key={highlight} className="flex gap-2.5 text-sm leading-6 text-muted-foreground"><Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden /><span>{highlight}</span></li>)}</ul>
+      </div>
+      <div className="mt-5 border-t border-border pt-5">
+        <h4 className="text-sm font-semibold text-foreground">Technology stack</h4>
+        <ul className="mt-3 flex flex-wrap gap-1.5">{p.featuredTech.map((technology) => <li key={technology}><Tag>{technology}</Tag></li>)}</ul>
+      </div>
+      <div className="mt-auto flex flex-wrap gap-3 pt-6">
+        <Button asChild className="h-auto min-h-11 font-mono font-normal hover:bg-primary/85"><Link to={p.route}>{isCaseStudy ? <FileText className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}{isCaseStudy ? "View Case Study" : "View Project Details"}<ArrowRight className="h-4 w-4" /></Link></Button>
+        {p.github && <LinkButton href={p.github}><GithubIcon className="h-4 w-4" />GitHub</LinkButton>}
+      </div>
+      {p.sourceNote && <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-muted-foreground"><LockKeyhole className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />{p.sourceNote}</p>}
+    </TerminalWindow>
+  );
+}
+
+function LegacyProjectCard({ project: p }: { project: Project }) {
   if (p.slug === "itsm-desk-agent") return <ItsmProjectCard project={p} />;
   if (p.slug === "linkpilot-ai") return <LinkPilotProjectCard project={p} />;
   if (p.slug === "travelmate-ai") return <TravelMateProjectCard project={p} />;

@@ -103,12 +103,18 @@ export const education = {
 
 export const projectCategories = ["Professional", "Personal", "Academic", "Machine Learning"] as const;
 export type ProjectCategory = (typeof projectCategories)[number];
+export type ProjectIcon = "bot" | "scan" | "workflow" | "map" | "file" | "shield";
 
 export type Project = {
   slug: string;
   title: string;
   category: string;
   filters: ProjectCategory[];
+  cardDescription: string;
+  featuredHighlights: string[];
+  featuredTech: string[];
+  icon: ProjectIcon;
+  route: string;
   status?: string;
   description: string;
   features?: string[];
@@ -118,7 +124,6 @@ export type Project = {
   caseStudy?: boolean;
   subtitle?: string;
   role?: string;
-  featuredTech?: string[];
   sourceNote?: string;
 };
 
@@ -133,6 +138,11 @@ export const projects: Project[] = [
     subtitle: "AI-Powered IT Service Management Assistant",
     category: "Professional Internship Project",
     filters: ["Professional"],
+    cardDescription: "An AI-powered IT service management assistant combining deterministic workflows, semantic retrieval and agentic AI for reliable enterprise service operations.",
+    featuredHighlights: ["Hybrid deterministic and agentic architecture.", "Structured service creation with fallback.", "Human-in-the-loop confirmation."],
+    featuredTech: ["Python", "FastAPI", "LangGraph", "Qdrant", "MongoDB"],
+    icon: "bot",
+    route: "/case-study/itsm-desk-agent",
     status: "Ongoing",
     role: "AI Development Intern",
     description:
@@ -146,7 +156,6 @@ export const projects: Project[] = [
       "Multilingual conversational interactions.",
     ],
     tech: ["Python", "FastAPI", "LangChain", "LangGraph", "MongoDB", "MCP", "Qdrant", "OpenAI"],
-    featuredTech: ["Python", "FastAPI", "LangChain", "LangGraph", "OpenAI", "MongoDB", "Qdrant", "MCP"],
     sourceNote: "Proprietary source code · Professional internship project",
     caseStudy: true,
   },
@@ -156,6 +165,11 @@ export const projects: Project[] = [
     subtitle: "Custom YOLO Fine-Tuning for Road Hazards and Environmental Object Detection",
     category: "Professional Internship Project",
     filters: ["Professional", "Machine Learning"],
+    cardDescription: "A computer vision system for detecting potholes, garbage, vehicles and pedestrians using custom dataset engineering and fine-tuned YOLO models.",
+    featuredHighlights: ["Custom dataset and negative sample engineering.", "YOLOv8, YOLO11 and YOLO26 comparison.", "False-positive reduction and YOLO11 selection."],
+    featuredTech: ["Python", "YOLO11", "Computer Vision", "Deep Learning", "Transfer Learning"],
+    icon: "scan",
+    route: "/case-study/road-object-detection",
     status: "Internship Project",
     description: "A computer vision-based object detection system developed to identify potholes, garbage, vehicles and pedestrians in road environments. The project focuses on custom dataset engineering, YOLO model fine-tuning, false-positive reduction and comparative evaluation of YOLOv8, YOLO11 and YOLO26. YOLO11 was selected based on observed detection quality during comparative evaluation.",
     features: ["Custom object detection dataset preparation", "Pothole and garbage detection", "Person and vehicle detection", "Bounding-box annotation management", "Duplicate and near-duplicate image identification", "Negative sample integration", "False-positive analysis and reduction", "YOLOv8, YOLO11 and YOLO26 comparison", "YOLO11 model selection", "Iterative dataset and model improvement"],
@@ -168,13 +182,17 @@ export const projects: Project[] = [
     subtitle: "AI-Powered Personal LinkedIn Automation Assistant",
     category: "Personal Project",
     filters: ["Personal"],
+    cardDescription: "A personal AI-powered LinkedIn automation assistant designed to generate, evaluate and publish professional content through intelligent workflows and human approval.",
+    featuredHighlights: ["AI-powered post generation and evaluation.", "GitHub MCP and LinkedIn MCP integration.", "Stateful information collection and approval workflows."],
+    featuredTech: ["Python", "FastAPI", "LangGraph", "MCP", "OpenAI"],
+    icon: "workflow",
+    route: "/projects/linkpilot-ai",
     status: "In Progress",
     description:
       "An AI-powered personal LinkedIn automation assistant designed to generate, evaluate and publish professional content using agentic workflows, GitHub MCP, LinkedIn MCP and human-in-the-loop approval. Built to automate my own repetitive LinkedIn content creation tasks.",
     features: ["Intelligent agentic workflow orchestration", "GitHub MCP and LinkedIn MCP integration", "AI-powered post generation and evaluation", "Stateful missing-information collection", "Human-in-the-loop approval", "Planned automated post scheduling"],
     planned: ["Post scheduling"],
     tech: ["Python", "FastAPI", "LangChain", "LangGraph", "OpenAI", "MCP", "GitHub MCP", "LinkedIn MCP", "OAuth 2.0"],
-    featuredTech: ["Python", "FastAPI", "LangChain", "LangGraph", "OpenAI", "MCP", "GitHub MCP", "LinkedIn MCP", "OAuth 2.0"],
     github: "",
   },
   {
@@ -183,6 +201,11 @@ export const projects: Project[] = [
     subtitle: "Intelligent Multi-Agent Travel Planning Assistant",
     category: "Personal Project",
     filters: ["Personal"],
+    cardDescription: "An intelligent multi-agent travel planning assistant designed to generate personalized travel recommendations and structured itineraries through collaborative AI workflows.",
+    featuredHighlights: ["Multi-agent architecture.", "Intelligent task decomposition.", "Personalized, budget-aware itinerary planning."],
+    featuredTech: ["Python", "Agentic AI", "LLMs", "Multi-Agent Systems"],
+    icon: "map",
+    route: "/projects/travelmate-ai",
     description:
       "An AI-powered travel planning assistant designed to simplify travel planning through specialized AI agents, intelligent task decomposition, collaborative workflows and personalized itinerary generation.",
     features: ["Multi-agent AI architecture", "Specialized AI agent collaboration", "Intelligent task decomposition", "Personalized travel recommendations", "Budget-aware travel planning", "Structured itinerary generation", "Coordinated workflow execution"],
@@ -195,6 +218,11 @@ export const projects: Project[] = [
     subtitle: "Intelligent Answer Sheet Evaluation Using OCR & NLP",
     category: "Academic Project",
     filters: ["Academic"],
+    cardDescription: "A Django-based examination evaluation system combining OCR, NLP and hybrid answer scoring to simplify answer sheet assessment while retaining teacher control.",
+    featuredHighlights: ["OCR-based answer sheet processing.", "Hybrid keyword and similarity scoring.", "Teacher review and marks override."],
+    featuredTech: ["Python", "Django", "OpenCV", "Tesseract", "NLP"],
+    icon: "file",
+    route: "/projects/smart-exam-evaluator",
     description:
       "An intelligent Django-based examination evaluation system that combines Optical Character Recognition, Natural Language Processing, hybrid answer scoring and teacher-controlled assessment to automate answer sheet evaluation.",
     features: ["OCR-based document text extraction", "OpenCV image preprocessing", "Objective and subjective answer evaluation", "Hybrid keyword matching and text similarity scoring", "Dedicated teacher and student modules", "Automated result generation", "Teacher review and manual marks override"],
@@ -207,6 +235,11 @@ export const projects: Project[] = [
     subtitle: "Classical Machine Learning-Based Handwritten Character Recognition",
     category: "Professional Internship Project",
     filters: ["Professional", "Machine Learning"],
+    cardDescription: "A classical machine learning system for handwritten character recognition using image preprocessing, HOG feature extraction and SVM classification.",
+    featuredHighlights: ["EMNIST dataset and character segmentation.", "HOG feature extraction and SVM classification.", "CER and WER evaluation."],
+    featuredTech: ["Python", "OpenCV", "Scikit-learn", "HOG", "SVM"],
+    icon: "scan",
+    route: "/projects/handwritten-ocr",
     description:
       "A handwritten character recognition system developed using classical machine learning and computer vision techniques. The project combines OpenCV-based image preprocessing, Histogram of Oriented Gradients feature extraction and Support Vector Machine classification trained on the EMNIST ByClass dataset.",
     features: ["EMNIST ByClass dataset", "Handwritten character recognition", "OpenCV image preprocessing", "Otsu thresholding", "Contour-based character segmentation", "HOG feature extraction", "SVM classification using an RBF kernel", "Model training and serialization", "Character Error Rate and Word Error Rate evaluation"],
@@ -219,6 +252,11 @@ export const projects: Project[] = [
     subtitle: "Women's Safety and Emergency Assistance Application",
     category: "Academic Project",
     filters: ["Academic"],
+    cardDescription: "A JavaFX desktop application supporting women's safety through emergency assistance, trusted-contact communication, location sharing and preventive safety resources.",
+    featuredHighlights: ["Emergency SOS and trusted-contact management.", "Firebase authentication and cloud integration.", "Twilio SMS and safety assistance features."],
+    featuredTech: ["Java", "JavaFX", "Firebase", "Firestore", "Twilio"],
+    icon: "shield",
+    route: "/projects/rakshanet",
     description:
       "A JavaFX-based desktop application designed to support women's safety through emergency assistance, SOS alerts, trusted contact management, location-sharing functionality, fake calls, safety resources and defensive awareness.",
     features: ["JavaFX-based desktop application", "Emergency SOS assistance", "Trusted contact management", "Location-sharing functionality", "Fake call functionality", "Audio recording module", "Firebase authentication", "Firestore REST API integration", "Twilio SMS integration", "Safety awareness and self-defense resources"],

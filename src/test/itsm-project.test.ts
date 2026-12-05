@@ -15,7 +15,7 @@ describe("ITSM Desk Agent project rules", () => {
   });
 
   it("uses the requested featured stack order without changing the experience tags", () => {
-    expect(project?.featuredTech).toEqual(["Python", "FastAPI", "LangChain", "LangGraph", "OpenAI", "MongoDB", "Qdrant", "MCP"]);
+    expect(project?.featuredTech).toEqual(["Python", "FastAPI", "LangGraph", "Qdrant", "MongoDB"]);
     expect(project?.tech).toEqual(["Python", "FastAPI", "LangChain", "LangGraph", "MongoDB", "MCP", "Qdrant", "OpenAI"]);
   });
 
