@@ -56,6 +56,7 @@ export function About() {
           <p className="font-semibold leading-relaxed text-foreground">{education.degree}</p>
           <p className="mt-2 text-sm text-muted-foreground">{education.school}</p>
            <p className="mt-2 font-mono text-sm text-primary">Graduated: {education.graduation}</p>
+           <p className="mt-2 font-mono text-sm text-primary">CGPA: {education.cgpa}</p>
         </TerminalWindow>
       </div>
     </Section>

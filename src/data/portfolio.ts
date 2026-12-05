@@ -82,6 +82,7 @@ export const education = {
   degree: "Bachelor of Engineering — Computer Science and Engineering",
   school: "Zeal College of Engineering and Research, Pune",
   graduation: 2026,
+  cgpa: 8.5,
 };
 
 export type Project = {
