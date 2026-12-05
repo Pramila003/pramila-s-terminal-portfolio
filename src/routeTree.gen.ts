@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CaseStudyItsmDeskAgentRouteImport } from './routes/case-study/itsm-desk-agent'
+import { Route as CaseStudyRoadObjectDetectionRouteImport } from './routes/case-study/road-object-detection'
+import { Route as ProjectsHandwrittenOcrRouteImport } from './routes/projects/handwritten-ocr'
 import { Route as ProjectsLinkpilotAiRouteImport } from './routes/projects/linkpilot-ai'
+import { Route as ProjectsRakshanetRouteImport } from './routes/projects/rakshanet'
 import { Route as ProjectsSmartExamEvaluatorRouteImport } from './routes/projects/smart-exam-evaluator'
 import { Route as ProjectsTravelmateAiRouteImport } from './routes/projects/travelmate-ai'
 
@@ -25,9 +28,25 @@ const CaseStudyItsmDeskAgentRoute = CaseStudyItsmDeskAgentRouteImport.update({
   path: '/case-study/itsm-desk-agent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CaseStudyRoadObjectDetectionRoute =
+  CaseStudyRoadObjectDetectionRouteImport.update({
+    id: '/case-study/road-object-detection',
+    path: '/case-study/road-object-detection',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProjectsHandwrittenOcrRoute = ProjectsHandwrittenOcrRouteImport.update({
+  id: '/projects/handwritten-ocr',
+  path: '/projects/handwritten-ocr',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsLinkpilotAiRoute = ProjectsLinkpilotAiRouteImport.update({
   id: '/projects/linkpilot-ai',
   path: '/projects/linkpilot-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRakshanetRoute = ProjectsRakshanetRouteImport.update({
+  id: '/projects/rakshanet',
+  path: '/projects/rakshanet',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsSmartExamEvaluatorRoute =
@@ -45,14 +64,20 @@ const ProjectsTravelmateAiRoute = ProjectsTravelmateAiRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/case-study/itsm-desk-agent': typeof CaseStudyItsmDeskAgentRoute
+  '/case-study/road-object-detection': typeof CaseStudyRoadObjectDetectionRoute
+  '/projects/handwritten-ocr': typeof ProjectsHandwrittenOcrRoute
   '/projects/linkpilot-ai': typeof ProjectsLinkpilotAiRoute
+  '/projects/rakshanet': typeof ProjectsRakshanetRoute
   '/projects/smart-exam-evaluator': typeof ProjectsSmartExamEvaluatorRoute
   '/projects/travelmate-ai': typeof ProjectsTravelmateAiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/case-study/itsm-desk-agent': typeof CaseStudyItsmDeskAgentRoute
+  '/case-study/road-object-detection': typeof CaseStudyRoadObjectDetectionRoute
+  '/projects/handwritten-ocr': typeof ProjectsHandwrittenOcrRoute
   '/projects/linkpilot-ai': typeof ProjectsLinkpilotAiRoute
+  '/projects/rakshanet': typeof ProjectsRakshanetRoute
   '/projects/smart-exam-evaluator': typeof ProjectsSmartExamEvaluatorRoute
   '/projects/travelmate-ai': typeof ProjectsTravelmateAiRoute
 }
@@ -60,7 +85,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/case-study/itsm-desk-agent': typeof CaseStudyItsmDeskAgentRoute
+  '/case-study/road-object-detection': typeof CaseStudyRoadObjectDetectionRoute
+  '/projects/handwritten-ocr': typeof ProjectsHandwrittenOcrRoute
   '/projects/linkpilot-ai': typeof ProjectsLinkpilotAiRoute
+  '/projects/rakshanet': typeof ProjectsRakshanetRoute
   '/projects/smart-exam-evaluator': typeof ProjectsSmartExamEvaluatorRoute
   '/projects/travelmate-ai': typeof ProjectsTravelmateAiRoute
 }
@@ -69,21 +97,30 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/case-study/itsm-desk-agent'
+    | '/case-study/road-object-detection'
+    | '/projects/handwritten-ocr'
     | '/projects/linkpilot-ai'
+    | '/projects/rakshanet'
     | '/projects/smart-exam-evaluator'
     | '/projects/travelmate-ai'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/case-study/itsm-desk-agent'
+    | '/case-study/road-object-detection'
+    | '/projects/handwritten-ocr'
     | '/projects/linkpilot-ai'
+    | '/projects/rakshanet'
     | '/projects/smart-exam-evaluator'
     | '/projects/travelmate-ai'
   id:
     | '__root__'
     | '/'
     | '/case-study/itsm-desk-agent'
+    | '/case-study/road-object-detection'
+    | '/projects/handwritten-ocr'
     | '/projects/linkpilot-ai'
+    | '/projects/rakshanet'
     | '/projects/smart-exam-evaluator'
     | '/projects/travelmate-ai'
   fileRoutesById: FileRoutesById
@@ -91,7 +128,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CaseStudyItsmDeskAgentRoute: typeof CaseStudyItsmDeskAgentRoute
+  CaseStudyRoadObjectDetectionRoute: typeof CaseStudyRoadObjectDetectionRoute
+  ProjectsHandwrittenOcrRoute: typeof ProjectsHandwrittenOcrRoute
   ProjectsLinkpilotAiRoute: typeof ProjectsLinkpilotAiRoute
+  ProjectsRakshanetRoute: typeof ProjectsRakshanetRoute
   ProjectsSmartExamEvaluatorRoute: typeof ProjectsSmartExamEvaluatorRoute
   ProjectsTravelmateAiRoute: typeof ProjectsTravelmateAiRoute
 }
@@ -112,11 +152,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CaseStudyItsmDeskAgentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/case-study/road-object-detection': {
+      id: '/case-study/road-object-detection'
+      path: '/case-study/road-object-detection'
+      fullPath: '/case-study/road-object-detection'
+      preLoaderRoute: typeof CaseStudyRoadObjectDetectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/handwritten-ocr': {
+      id: '/projects/handwritten-ocr'
+      path: '/projects/handwritten-ocr'
+      fullPath: '/projects/handwritten-ocr'
+      preLoaderRoute: typeof ProjectsHandwrittenOcrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/linkpilot-ai': {
       id: '/projects/linkpilot-ai'
       path: '/projects/linkpilot-ai'
       fullPath: '/projects/linkpilot-ai'
       preLoaderRoute: typeof ProjectsLinkpilotAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/rakshanet': {
+      id: '/projects/rakshanet'
+      path: '/projects/rakshanet'
+      fullPath: '/projects/rakshanet'
+      preLoaderRoute: typeof ProjectsRakshanetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/smart-exam-evaluator': {
@@ -139,7 +200,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CaseStudyItsmDeskAgentRoute: CaseStudyItsmDeskAgentRoute,
+  CaseStudyRoadObjectDetectionRoute: CaseStudyRoadObjectDetectionRoute,
+  ProjectsHandwrittenOcrRoute: ProjectsHandwrittenOcrRoute,
   ProjectsLinkpilotAiRoute: ProjectsLinkpilotAiRoute,
+  ProjectsRakshanetRoute: ProjectsRakshanetRoute,
   ProjectsSmartExamEvaluatorRoute: ProjectsSmartExamEvaluatorRoute,
   ProjectsTravelmateAiRoute: ProjectsTravelmateAiRoute,
 }
