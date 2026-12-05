@@ -6,10 +6,21 @@ export function TypingRoles({ roles }: { roles: string[] }) {
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => {
+      setText("");
+      setDeleting(false);
+      setIndex(0);
+    };
+    media.addEventListener("change", updatePreference);
+    return () => media.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const full = roles[index % roles.length] ?? "";
     if (reduce) {
-      setText(full);
+      setText(roles[0] ?? "");
       return;
     }
     let delay = deleting ? 40 : 80;

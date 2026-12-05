@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { Button } from "@/components/ui/button";
 import { ArrowRight, Download, Mail, Briefcase, GraduationCap, FileText } from "lucide-react";
 import { about, education, experience, profile, projects, skills, type Project } from "@/data/portfolio";
 import { LinkButton, Section, Tag, TerminalWindow } from "./Terminal";
@@ -7,27 +8,28 @@ import { TypingRoles } from "./TypingRoles";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 
 export function Hero() {
+  const reduceMotion = useReducedMotion();
   return (
-    <section id="home" className="scroll-mt-20 py-16 sm:py-24">
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+    <section id="home" className="scroll-mt-20 py-12 sm:py-20">
+      <motion.div initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.5 }}>
         <TerminalWindow title="pramila@portfolio: ~">
           <div className="font-mono">
             <p className="text-sm text-muted-foreground"><span className="text-primary">$</span> whoami</p>
-            <h1 className="mt-4 text-4xl font-bold text-foreground sm:text-5xl lg:text-6xl">{profile.name}</h1>
+            <h1 className="mt-4 text-4xl font-bold leading-tight text-foreground sm:text-5xl lg:text-6xl">{profile.name}</h1>
             <p className="mt-3 text-lg text-foreground sm:text-xl">{profile.headline}</p>
-            <p className="mt-2 min-h-[1.75rem] text-base sm:text-lg"><span className="text-muted-foreground">&gt; </span><TypingRoles roles={profile.roles} /></p>
+            <p className="mt-2 min-h-14 text-base leading-7 sm:min-h-7 sm:text-lg"><span className="text-muted-foreground">&gt; </span><TypingRoles roles={profile.roles} /></p>
           </div>
           <p className="mt-6 max-w-3xl leading-relaxed text-muted-foreground">{profile.description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/" hash="projects" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 font-mono text-sm text-primary-foreground transition-colors hover:bg-primary/85">
+            <Button asChild className="h-auto min-h-11 font-mono font-normal hover:bg-primary/85"><Link to="/" hash="projects">
               View Projects <ArrowRight className="h-4 w-4" />
-            </Link>
+            </Link></Button>
             <LinkButton href={profile.resume} download><Download className="h-4 w-4" />Download Resume</LinkButton>
-            <Link to="/" hash="contact" className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 font-mono text-sm text-foreground transition-colors hover:border-primary hover:text-primary">
+            <Button asChild variant="ghost" className="h-auto min-h-11 border border-border font-mono font-normal hover:border-primary hover:bg-transparent hover:text-primary"><Link to="/" hash="contact">
               <Mail className="h-4 w-4" />Contact Me
-            </Link>
+            </Link></Button>
           </div>
-          <div className="mt-6 flex gap-4">
+          <div className="mt-6 flex gap-2">
             <SocialIcon href={profile.github} label="GitHub"><GithubIcon /></SocialIcon>
             <SocialIcon href={profile.linkedin} label="LinkedIn"><LinkedinIcon /></SocialIcon>
           </div>
@@ -38,8 +40,8 @@ export function Hero() {
 }
 
 function SocialIcon({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
-  if (!href) return <span title={`${label} link coming soon`} aria-label={`${label} (link coming soon)`} className="text-muted-foreground/50">{children}</span>;
-  return <a href={href} target="_blank" rel="noreferrer" aria-label={label} className="text-muted-foreground transition-colors hover:text-primary">{children}</a>;
+  if (!href) return <Button disabled variant="ghost" size="icon" title={`${label} link coming soon`} aria-label={`${label} (link coming soon)`} className="min-h-11 min-w-11 text-muted-foreground [&_svg]:size-5">{children}</Button>;
+  return <Button asChild variant="ghost" size="icon" className="min-h-11 min-w-11 text-muted-foreground hover:bg-transparent hover:text-primary [&_svg]:size-5"><a href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}>{children}</a></Button>;
 }
 
 export function About() {

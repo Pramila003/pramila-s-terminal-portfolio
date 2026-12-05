@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X, FileText } from "lucide-react";
 import { profile } from "@/data/portfolio";
+import { Button } from "@/components/ui/button";
 
 const items = [
   { id: "home", label: "~/home" },
@@ -14,10 +15,33 @@ const items = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const closeOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("pointerdown", closeOutside);
+    return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
+      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("pointerdown", closeOutside);
+    };
+  }, [open]);
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6" aria-label="Main">
-        <Link to="/" hash="home" className="font-mono text-sm font-bold text-foreground">
+    <header ref={headerRef} className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
+      <nav className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 py-3 sm:px-6 lg:flex lg:justify-between" aria-label="Main">
+        <Link to="/" hash="home" onClick={() => setOpen(false)} className="min-w-0 truncate rounded font-mono text-sm font-bold text-foreground">
           <span className="text-primary">pramila</span>@portfolio:~$
         </Link>
         <ul className="hidden items-center gap-1 lg:flex">
@@ -30,12 +54,11 @@ export function Navbar() {
           ))}
           <li className="ml-2"><ResumeLink /></li>
         </ul>
-        <button className="text-foreground lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
+        <Button ref={toggleRef} variant="ghost" size="icon" className="min-h-11 min-w-11 shrink-0 text-foreground lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation">
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        </Button>
       </nav>
-      {open && (
-        <ul className="border-t border-border px-4 py-3 lg:hidden">
+        <ul id="mobile-navigation" hidden={!open} className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-t border-border bg-background px-4 py-3 lg:hidden">
           {items.map((i) => (
             <li key={i.id}>
               <Link to="/" hash={i.id} onClick={() => setOpen(false)} className="block py-2 font-mono text-sm text-muted-foreground hover:text-primary">
@@ -45,7 +68,6 @@ export function Navbar() {
           ))}
           <li className="pt-2"><ResumeLink /></li>
         </ul>
-      )}
     </header>
   );
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { Button } from "@/components/ui/button";
 
 export function TerminalWindow({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
   return (
@@ -16,13 +17,14 @@ export function TerminalWindow({ title, children, className = "" }: { title: str
 }
 
 export function Section({ id, command, title, children }: { id: string; command: string; title: string; children: ReactNode }) {
+  const reduceMotion = useReducedMotion();
   return (
     <section id={id} className="scroll-mt-20 py-16 sm:py-20">
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.4 }}
+        transition={{ duration: reduceMotion ? 0 : 0.4 }}
       >
         <p className="font-mono text-sm text-primary">$ {command}</p>
         <h2 className="mt-2 mb-8 font-mono text-2xl font-bold text-foreground sm:text-3xl">{title}</h2>
@@ -42,15 +44,17 @@ export function LinkButton({ href, children, variant = "outline", download }: { 
   const styles = variant === "primary" ? "bg-primary text-primary-foreground hover:bg-primary/85" : "border border-border text-foreground hover:border-primary hover:text-primary";
   if (!href) {
     return (
-      <span aria-disabled="true" title="Link coming soon" className={`${base} cursor-not-allowed border border-dashed border-border text-muted-foreground opacity-70`}>
+      <Button disabled title="Link coming soon" variant="ghost" className={`${base} h-auto min-h-11 border border-dashed border-border text-muted-foreground disabled:opacity-70`}>
         {children}
-      </span>
+      </Button>
     );
   }
   const external = href.startsWith("http");
   return (
-    <a href={href} className={`${base} ${styles}`} {...(external ? { target: "_blank", rel: "noreferrer" } : {})} {...(download ? { download: true } : {})}>
+    <Button asChild variant="ghost" className={`${base} ${styles} h-auto min-h-11`}>
+    <a href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})} {...(download ? { download: true } : {})}>
       {children}
     </a>
+    </Button>
   );
 }

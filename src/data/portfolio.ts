@@ -6,7 +6,7 @@ export const profile = {
   description:
     "I build intelligent AI agents, scalable backend systems and automation workflows using Python, FastAPI, LangChain, LangGraph and modern AI technologies. I enjoy solving real-world problems by combining artificial intelligence with reliable software engineering.",
   email: "", // e.g. "pramila@example.com"
-  github: "", // e.g. "https://github.com/your-username"
+  github: "https://github.com/Pramila003",
   linkedin: "", // e.g. "https://www.linkedin.com/in/your-profile"
   resume: "", // e.g. a Google Drive link, or "/resume.pdf" after adding the file to public/
 };

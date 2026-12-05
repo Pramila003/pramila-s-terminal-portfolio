@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Portfolio content lives in src/data/portfolio.ts; components read from it so the owner edits one file. An empty URL renders a disabled button, never a dead link.
+- Keep the mobile menu positioned below the sticky header rather than in its flow so anchor clearance stays stable when the menu closes.
+- Respect reduced motion with Framer Motion's preference hook and CSS overrides so entrance effects, typing, cursor blinking, and scrolling remain accessible.
