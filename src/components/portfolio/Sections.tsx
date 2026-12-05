@@ -217,6 +217,7 @@ function ItsmProjectCard({ project: p }: { project: Project }) {
 
 function ProjectCard({ project: p }: { project: Project }) {
   if (p.slug === "itsm-desk-agent") return <ItsmProjectCard project={p} />;
+  if (p.slug === "linkpilot-ai") return <LinkPilotProjectCard project={p} />;
   return (
     <TerminalWindow title={`${p.slug}/README.md`} className="flex h-full flex-col">
       <div className="flex flex-wrap items-center gap-2">
@@ -246,6 +247,27 @@ function ProjectCard({ project: p }: { project: Project }) {
         ) : (
           <LinkButton href={p.github ?? ""}><GithubIcon className="h-4 w-4" />GitHub</LinkButton>
         )}
+      </div>
+    </TerminalWindow>
+  );
+}
+
+function LinkPilotProjectCard({ project: p }: { project: Project }) {
+  return (
+    <TerminalWindow title="linkpilot-ai/README.md" className="flex h-full flex-col border-primary/30 hover:border-primary/60">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <Link to="/projects/linkpilot-ai" className="font-mono text-xl font-bold text-foreground transition-colors hover:text-primary">{p.title}</Link>
+          {p.subtitle && <p className="mt-1.5 font-medium leading-6 text-foreground">{p.subtitle}</p>}
+        </div>
+        {p.status && <span className="shrink-0 rounded border border-warning/50 px-2 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-warning">{p.status}</span>}
+      </div>
+      <p className="mt-5 text-sm leading-6 text-muted-foreground">{p.description}</p>
+      {p.features && <ul className="mt-5 space-y-2 border-t border-border pt-5">{p.features.map((feature) => <li key={feature} className="flex gap-2.5 text-sm leading-6 text-muted-foreground"><Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden /><span>{feature}</span></li>)}</ul>}
+      <ul className="mt-5 flex flex-wrap gap-1.5">{(p.featuredTech ?? p.tech).map((technology) => <li key={technology}><Tag>{technology}</Tag></li>)}</ul>
+      <div className="mt-auto flex flex-wrap gap-3 pt-6">
+        <Button asChild className="h-auto min-h-11 font-mono font-normal hover:bg-primary/85"><Link to="/projects/linkpilot-ai">View Project Details<ArrowRight className="h-4 w-4" /></Link></Button>
+        {p.github && <LinkButton href={p.github}><GithubIcon className="h-4 w-4" />GitHub</LinkButton>}
       </div>
     </TerminalWindow>
   );

@@ -130,14 +130,16 @@ export const projects: Project[] = [
   {
     slug: "linkpilot-ai",
     title: "LinkPilot AI",
+    subtitle: "AI-Powered Personal LinkedIn Automation Assistant",
     category: "Personal Project",
     filter: "Personal",
     status: "In Progress",
     description:
-      "An AI-powered LinkedIn automation assistant designed to generate, evaluate, preview and schedule professional LinkedIn content through intelligent workflows.",
-    features: ["AI-powered post generation", "Post evaluation", "Missing-information collection", "Human approval", "LinkedIn integration"],
+      "An AI-powered personal LinkedIn automation assistant designed to generate, evaluate and publish professional content using agentic workflows, GitHub MCP, LinkedIn MCP and human-in-the-loop approval. Built to automate my own repetitive LinkedIn content creation tasks.",
+    features: ["Intelligent agentic workflow orchestration", "GitHub MCP and LinkedIn MCP integration", "AI-powered post generation and evaluation", "Stateful missing-information collection", "Human-in-the-loop approval", "Planned automated post scheduling"],
     planned: ["Post scheduling"],
-    tech: ["Python", "FastAPI", "LangGraph", "MCP", "LinkedIn API"],
+    tech: ["Python", "FastAPI", "LangChain", "LangGraph", "OpenAI", "MCP", "GitHub MCP", "LinkedIn MCP", "OAuth 2.0"],
+    featuredTech: ["Python", "FastAPI", "LangChain", "LangGraph", "OpenAI", "MCP", "GitHub MCP", "LinkedIn MCP", "OAuth 2.0"],
     github: "",
   },
   {
@@ -340,4 +342,65 @@ export const itsmCaseStudy = {
     "This project was developed as part of my professional internship. Proprietary source code, internal API endpoints, company data and confidential business rules are intentionally excluded.",
     "This case study presents a high-level overview of the project, my technical contributions and engineering learnings without disclosing confidential company information.",
   ],
+};
+
+export const linkpilotCaseStudy = {
+  overview: [
+    "LinkPilot AI is an AI-powered personal automation assistant designed to simplify my LinkedIn content creation, evaluation and publishing process.",
+    "I am developing this project exclusively for my personal use to reduce the repetitive effort involved in writing professional LinkedIn posts and maintaining an active LinkedIn presence.",
+    "The project combines agentic AI, intelligent workflow orchestration, LinkedIn MCP, GitHub MCP and human-in-the-loop approval to automate text-based content creation and publishing through natural language interactions. The project is currently under active development.",
+  ],
+  motivation: [
+    "As an AI and Backend Developer, I regularly work on technical projects, explore new technologies and learn new concepts that I want to share on LinkedIn. However, manually writing professional posts every time can be time-consuming and repetitive.",
+    "I often find myself postponing content creation because of the effort involved. Instead of repeatedly performing these tasks manually, I decided to develop my own intelligent automation assistant that can generate, evaluate and publish LinkedIn content based on my instructions.",
+    "LinkPilot AI is specifically designed for my personal LinkedIn account rather than as a multi-user commercial application.",
+  ],
+  objectives: [
+    "Automate my personal LinkedIn content creation process.", "Reduce repetitive manual effort.", "Generate professional posts from simple topics or titles.", "Retrieve technical project information directly from GitHub.", "Generate project-based LinkedIn posts.", "Evaluate and refine AI-generated content.", "Maintain conversational context across multiple interactions.", "Request only missing information.", "Maintain control over publishing through human approval.", "Support automated post scheduling in future development.",
+  ],
+  technologies: [
+    { title: "Programming Language", items: ["Python"] }, { title: "Backend Framework", items: ["FastAPI"] }, { title: "AI Frameworks", items: ["LangChain", "LangGraph"] }, { title: "LLM Integration", items: ["OpenAI"] }, { title: "Tool Integration", items: ["Model Context Protocol (MCP)"] }, { title: "LinkedIn Integration", items: ["LinkedIn MCP Server"] }, { title: "GitHub Integration", items: ["GitHub MCP Server"] }, { title: "Authentication", items: ["OAuth 2.0 for LinkedIn"] }, { title: "Version Control", items: ["Git", "GitHub"] },
+  ],
+  features: [
+    { title: "Intelligent Intent Identification", description: "Identifies my requirements and selects the appropriate workflow based on my request, such as generating a general post, creating a project-based post or scheduling content." },
+    { title: "AI-Powered Post Generation", description: "Generates professional LinkedIn posts based on a topic, title, instructions and available contextual information without requiring me to write every post manually." },
+    { title: "GitHub MCP Integration", description: "Uses GitHub MCP to retrieve repository information, README files, project descriptions, technologies and features to provide technical context for content generation." },
+    { title: "LinkedIn MCP Integration", description: "Uses LinkedIn MCP to perform supported and authorized LinkedIn operations, enabling controlled publishing to my personal LinkedIn account." },
+    { title: "Project-Based Content Generation", description: "Generates professional LinkedIn posts about my technical projects using information retrieved through GitHub MCP and requests a repository URL when required information is unavailable." },
+    { title: "Post Evaluation and Refinement", description: "Evaluates generated posts for relevance, professional tone, clarity, readability, technical accuracy, structure and alignment with my instructions before refinement." },
+    { title: "Intelligent Missing-Information Collection", description: "Identifies the information required for a workflow and requests only missing details while preserving previously provided information in conversational state." },
+    { title: "Human-in-the-Loop Approval", description: "Presents generated LinkedIn posts for review before publishing. I can approve, modify, regenerate or cancel the post." },
+    { title: "Automated Post Scheduling — Planned", description: "Planned scheduling will allow a publishing date, time and timezone to be specified so approved content can be published automatically in the future." },
+  ],
+  architecture: {
+    caption: "Proposed System Architecture — Under Development",
+    branches: [
+      { title: "General Post Workflow", steps: ["Collect topic or title.", "Collect additional instructions if required."] },
+      { title: "Project-Based Post Workflow", steps: ["Collect GitHub repository URL if missing.", "Retrieve repository information using GitHub MCP.", "Extract relevant technical context."] },
+    ],
+  },
+  missingInformation: [
+    "Identify Intent", "Identify Required Fields", "Check Available Information", "Is All Required Information Available?", "Identify missing fields", "Ask only for missing information", "Receive response", "Update conversational state", "Return to required information validation", "Retrieve GitHub information when required", "Generate content", "Evaluate content", "Present content for approval",
+  ],
+  samplePost: "Excited to share my personal project, TravelMate AI — an intelligent multi-agent travel planning assistant! This project explores how collaborative AI agents can simplify travel planning by generating personalized recommendations and structured travel itineraries. Building this project helped me explore agentic AI, multi-agent collaboration and intelligent workflow orchestration.\n\n#AgenticAI #ArtificialIntelligence #Python #MultiAgentSystems #AIEngineering",
+  challenges: [
+    { title: "Incomplete User Requests", problem: "A short request may not contain all the information required for generating a relevant LinkedIn post.", solution: "Introduce intent-specific validation and an intelligent missing-information loop that collects only the required details." },
+    { title: "Repetitive Information Collection", problem: "The LLM may repeatedly ask for information that has already been provided.", solution: "Use conversational state management to preserve previously collected information and identify only the remaining missing fields." },
+    { title: "Technical Accuracy in Project Posts", problem: "Generating project-based posts without sufficient technical context may result in inaccurate or incomplete project descriptions.", solution: "Integrate GitHub MCP to retrieve relevant repository information and use it as context for content generation." },
+    { title: "Content Quality and Consistency", problem: "LLM-generated content may vary in quality, relevance and professional tone.", solution: "Separate content generation and evaluation into dedicated tools to support structured evaluation and refinement." },
+    { title: "Safe Automated Publishing", problem: "Automatically publishing AI-generated content without review may result in unintended or inaccurate posts.", solution: "Introduce human-in-the-loop approval so publishing occurs only after explicit confirmation." },
+    { title: "External Platform Integration", problem: "GitHub and LinkedIn operations require appropriate authentication, permissions and controlled access.", solution: "Integrate MCP servers and appropriate authentication mechanisms to perform supported external operations securely." },
+    { title: "Scheduled Execution", problem: "Publishing content at a future time requires persistent scheduling, timezone validation and reliable execution.", solution: "Develop a scheduling mechanism that stores approved publishing tasks and executes them at the specified time." },
+  ],
+  decisions: [
+    { title: "Why LangGraph?", description: "To manage stateful conversations, conditional routing and multi-step agentic workflows." }, { title: "Why GitHub MCP?", description: "To retrieve relevant technical project information directly from GitHub repositories instead of manually providing project descriptions." }, { title: "Why LinkedIn MCP?", description: "To provide a standardized tool-based integration for supported LinkedIn operations." }, { title: "Why Separate Generation and Evaluation Tools?", description: "To improve modularity, maintainability and control over AI-generated content." }, { title: "Why Human-in-the-Loop?", description: "To maintain complete control over my professional content and prevent unintended publishing." }, { title: "Why Stateful Workflows?", description: "To preserve previously collected information and prevent repetitive questions during multi-turn conversations." }, { title: "Why OAuth?", description: "To enable authorized platform access without directly sharing account passwords with the application." }, { title: "Why a Single-User Architecture?", description: "LinkPilot AI is designed exclusively for my personal use, allowing focus on personalized automation, workflow reliability and content quality without unnecessary multi-user complexity." },
+  ],
+  roadmap: {
+    completed: ["Project initialization and backend setup.", "Basic FastAPI application.", "LinkedIn OAuth authentication setup.", "Initial MCP tool exploration and testing.", "System architecture and workflow planning."],
+    development: ["LinkedIn MCP integration.", "GitHub MCP integration.", "AI-powered post generation.", "Content evaluation and refinement.", "Intent-based workflow orchestration.", "Intelligent missing-information collection.", "GitHub-based project content generation.", "Conversational state management.", "Post preview and human approval.", "End-to-end LinkedIn publishing."],
+    planned: ["Automated post scheduling.", "Date, time and timezone validation.", "Persistent scheduled-task management.", "Publishing history and status tracking.", "Error handling and retry mechanisms.", "Personalized content generation preferences.", "Workflow monitoring and observability."],
+  },
+  outcomes: ["Reduce the time and effort required to create LinkedIn posts.", "Maintain a consistent professional LinkedIn presence.", "Automate repetitive content creation tasks.", "Generate technically relevant project-based posts using GitHub information.", "Improve content quality through evaluation and refinement.", "Maintain complete control over publishing.", "Build a reliable personal AI automation assistant."],
+  learnings: "Through the development of LinkPilot AI, I am strengthening my practical understanding of agentic AI architecture, LangGraph workflow orchestration, MCP integration, OAuth authentication, external API integration, conversational state management and human-in-the-loop systems. This project also provides an opportunity to apply AI engineering concepts to a real problem in my daily professional life.",
+  statusNotice: "LinkPilot AI is an independent personal project developed exclusively for my own use. It is currently under active development, with additional automation capabilities planned for future releases. This project is not affiliated with or endorsed by LinkedIn or GitHub.",
 };

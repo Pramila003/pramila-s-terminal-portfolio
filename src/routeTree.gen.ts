@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CaseStudyItsmDeskAgentRouteImport } from './routes/case-study/itsm-desk-agent'
+import { Route as ProjectsLinkpilotAiRouteImport } from './routes/projects/linkpilot-ai'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,41 @@ const CaseStudyItsmDeskAgentRoute = CaseStudyItsmDeskAgentRouteImport.update({
   path: '/case-study/itsm-desk-agent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsLinkpilotAiRoute = ProjectsLinkpilotAiRouteImport.update({
+  id: '/projects/linkpilot-ai',
+  path: '/projects/linkpilot-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/case-study/itsm-desk-agent': typeof CaseStudyItsmDeskAgentRoute
+  '/projects/linkpilot-ai': typeof ProjectsLinkpilotAiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/case-study/itsm-desk-agent': typeof CaseStudyItsmDeskAgentRoute
+  '/projects/linkpilot-ai': typeof ProjectsLinkpilotAiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/case-study/itsm-desk-agent': typeof CaseStudyItsmDeskAgentRoute
+  '/projects/linkpilot-ai': typeof ProjectsLinkpilotAiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/case-study/itsm-desk-agent'
+  fullPaths: '/' | '/case-study/itsm-desk-agent' | '/projects/linkpilot-ai'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/case-study/itsm-desk-agent'
-  id: '__root__' | '/' | '/case-study/itsm-desk-agent'
+  to: '/' | '/case-study/itsm-desk-agent' | '/projects/linkpilot-ai'
+  id:
+    '__root__' | '/' | '/case-study/itsm-desk-agent' | '/projects/linkpilot-ai'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CaseStudyItsmDeskAgentRoute: typeof CaseStudyItsmDeskAgentRoute
+  ProjectsLinkpilotAiRoute: typeof ProjectsLinkpilotAiRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +76,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CaseStudyItsmDeskAgentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/linkpilot-ai': {
+      id: '/projects/linkpilot-ai'
+      path: '/projects/linkpilot-ai'
+      fullPath: '/projects/linkpilot-ai'
+      preLoaderRoute: typeof ProjectsLinkpilotAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CaseStudyItsmDeskAgentRoute: CaseStudyItsmDeskAgentRoute,
+  ProjectsLinkpilotAiRoute: ProjectsLinkpilotAiRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
