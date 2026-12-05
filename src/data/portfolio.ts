@@ -8,7 +8,7 @@ export const profile = {
   email: "", // e.g. "pramila@example.com"
   github: "https://github.com/Pramila003",
   linkedin: "", // e.g. "https://www.linkedin.com/in/your-profile"
-  resume: "", // e.g. a Google Drive link, or "/resume.pdf" after adding the file to public/
+  resume: "Pramila_yamgar_AII.pdf", // e.g. a Google Drive link, or "/resume.pdf" after adding the file to public/
 };
 
 export const about = [
