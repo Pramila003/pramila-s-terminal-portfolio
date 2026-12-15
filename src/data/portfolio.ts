@@ -266,18 +266,12 @@ export const projects: Project[] = [
 ];
 
 export const caseStudySections = [
-  { id: "project-overview", number: "01", title: "Project Overview" },
-  { id: "problem-statement", number: "02", title: "Problem Statement" },
-  { id: "project-objectives", number: "03", title: "Project Objectives" },
-  { id: "technology-stack", number: "04", title: "Technology Stack" },
-  { id: "core-features", number: "05", title: "Core Features" },
-  { id: "workflow-execution", number: "06", title: "Workflow Execution" },
-  { id: "technical-challenges", number: "07", title: "Technical Challenges and Solutions" },
-  { id: "system-architecture", number: "08", title: "System Architecture" },
-  { id: "engineering-decisions", number: "09", title: "Engineering Design Decisions" },
-  { id: "key-outcomes", number: "10", title: "Key Outcomes" },
-  { id: "key-learnings", number: "11", title: "Key Learnings" },
-  { id: "confidentiality-notice", number: "12", title: "Confidentiality Notice" },
+  { id: "overview-problem", number: "01", title: "Overview & Problem" },
+  { id: "my-contribution", number: "02", title: "My Contribution" },
+  { id: "key-features", number: "03", title: "Key Features" },
+  { id: "architecture-workflow", number: "04", title: "Architecture & Workflow" },
+  { id: "challenges-solutions", number: "05", title: "Challenges & Solutions" },
+  { id: "results-learnings", number: "06", title: "Results & Learnings" },
 ] as const;
 
 export const itsmCaseStudy = {

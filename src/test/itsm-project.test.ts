@@ -16,12 +16,29 @@ describe("ITSM Desk Agent project rules", () => {
 
   it("uses the requested featured stack order without changing the experience tags", () => {
     expect(project?.featuredTech).toEqual(["Python", "FastAPI", "LangGraph", "Qdrant", "MongoDB"]);
-    expect(project?.tech).toEqual(["Python", "FastAPI", "LangChain", "LangGraph", "MongoDB", "MCP", "Qdrant", "OpenAI"]);
+    expect(project?.tech).toEqual([
+      "Python",
+      "FastAPI",
+      "LangChain",
+      "LangGraph",
+      "MongoDB",
+      "MCP",
+      "Qdrant",
+      "OpenAI",
+    ]);
   });
 
-  it("provides twelve unique case-study navigation targets", () => {
-    expect(caseStudySections).toHaveLength(12);
-    expect(new Set(caseStudySections.map((section) => section.id)).size).toBe(12);
+  it("provides six unique standardized case-study navigation targets", () => {
+    expect(caseStudySections).toHaveLength(6);
+    expect(new Set(caseStudySections.map((section) => section.id)).size).toBe(6);
+    expect(caseStudySections.map((section) => section.title)).toEqual([
+      "Overview & Problem",
+      "My Contribution",
+      "Key Features",
+      "Architecture & Workflow",
+      "Challenges & Solutions",
+      "Results & Learnings",
+    ]);
   });
 
   it("provides eight core features and six technical challenges", () => {
@@ -30,13 +47,18 @@ describe("ITSM Desk Agent project rules", () => {
   });
 
   it("uses LangGraph custom tools rather than MCP in the architecture", () => {
-    expect(itsmCaseStudy.architecture.tools[0]).toEqual({ name: "Custom Tools", subtitle: "LangGraph Tool Execution" });
+    expect(itsmCaseStudy.architecture.tools[0]).toEqual({
+      name: "Custom Tools",
+      subtitle: "LangGraph Tool Execution",
+    });
     expect(JSON.stringify(itsmCaseStudy.architecture)).not.toContain("MCP");
   });
 
   it("requires validation and human confirmation on both workflow paths", () => {
     expect(itsmCaseStudy.workflow.primary).toContain("Collect and validate mandatory fields.");
-    expect(itsmCaseStudy.workflow.fallback).toContain("Collect or reuse relevant available information.");
+    expect(itsmCaseStudy.workflow.fallback).toContain(
+      "Collect or reuse relevant available information.",
+    );
     expect(itsmCaseStudy.workflow.caption).toContain("alternative agentic execution path");
   });
 });
